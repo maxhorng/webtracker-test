@@ -1,0 +1,720 @@
+{
+ "snapshot": "task-bank-snapshot-v1",
+ "exportedAtUtc": "2026-12-02T00:29:43.354Z",
+ "from": "http://127.0.0.1:5199",
+ "version": "task-bank-v2",
+ "setKey": "pilot-v8",
+ "setVersion": 1,
+ "title": "先導 v8 題組",
+ "items": [
+  {
+   "itemKey": "pilot-target-jump",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "target-jump",
+   "title": "目標跳點（先導）",
+   "source": "pilot-builtin",
+   "status": "active",
+   "parameters": {
+    "policy": "natural-correction-v4",
+    "columns": 5,
+    "repeats": 3,
+    "trialMs": 2000,
+    "settleMs": 500,
+    "minSamples": 5
+   },
+   "createdAtUtc": "2026-11-27T00:00:00",
+   "forms": []
+  },
+  {
+   "itemKey": "pilot-memory-guided",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "memory-guided",
+   "title": "記憶導引眼跳（先導）",
+   "source": "pilot-builtin",
+   "status": "active",
+   "parameters": {
+    "policy": "natural-correction-v4",
+    "columns": 5,
+    "cueColumns": [
+     "col-1",
+     "col-2",
+     "col-4",
+     "col-5"
+    ],
+    "repeats": 2,
+    "fixationMs": 1000,
+    "cueMs": 500,
+    "delayMs": 2000,
+    "responseMs": 2000,
+    "responseSettleMs": 500,
+    "minSamples": 5
+   },
+   "createdAtUtc": "2026-11-27T00:00:00",
+   "forms": []
+  },
+  {
+   "itemKey": "pilot-quadrant-memory",
+   "version": 3,
+   "categoryKey": "saccade",
+   "taskKind": "quadrant-memory",
+   "title": "四象限動物（每象限一隻，先導）",
+   "source": "pilot-builtin",
+   "status": "active",
+   "parameters": {
+    "policy": "natural-correction-v7",
+    "pictures": "quadrant-animals-v3",
+    "images": 8,
+    "changedPerQuadrant": 2,
+    "objectsPerQuadrant": 1,
+    "objectSize": 0.2,
+    "accessoryShare": 1,
+    "accessories": [
+     "bow",
+     "tie",
+     "hat",
+     "glasses",
+     "shirt"
+    ],
+    "preFixationMs": 1000,
+    "studyMs": 5000,
+    "delayMs": 15000,
+    "testMs": 5000,
+    "minSamples": 5,
+    "midCheckAttempts": 3
+   },
+   "createdAtUtc": "2026-12-02T18:00:00",
+   "forms": []
+  },
+  {
+   "itemKey": "pilot-vpc",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "vpc-pair",
+   "title": "左右配對 VPC（先導）",
+   "source": "pilot-builtin",
+   "status": "active",
+   "parameters": {
+    "policy": "natural-correction-v7",
+    "pictures": "vpc-animals-v1",
+    "trials": 8,
+    "preFixationMs": 1000,
+    "familiarMs": 5000,
+    "delayMs": 3000,
+    "testMs": 5000,
+    "objectSize": 0.3,
+    "sideOffset": 0.25,
+    "minSamples": 5
+   },
+   "createdAtUtc": "2026-12-02T18:00:00",
+   "forms": []
+  },
+  {
+   "itemKey": "demo-aoi-2x2",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "自訂 AOI 示範（2×2 動物）",
+   "source": "pilot-builtin",
+   "status": "active",
+   "parameters": {
+    "policy": "natural-correction-v8",
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "tl",
+      "x": 0.05,
+      "y": 0.06,
+      "w": 0.38,
+      "h": 0.36
+     },
+     {
+      "id": "tr",
+      "x": 0.57,
+      "y": 0.06,
+      "w": 0.38,
+      "h": 0.36
+     },
+     {
+      "id": "bl",
+      "x": 0.05,
+      "y": 0.52,
+      "w": 0.38,
+      "h": 0.36
+     },
+     {
+      "id": "br",
+      "x": 0.57,
+      "y": 0.52,
+      "w": 0.38,
+      "h": 0.36
+     }
+    ],
+    "trials": [
+     {
+      "id": "t1",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐶",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐱",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐰",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐻",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🦁",
+          "size": 0.2,
+          "target": true
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐱",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐰",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐻",
+          "size": 0.2
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t2",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐼",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐨",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐯",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🦁",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐼",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐵",
+          "size": 0.2,
+          "target": true
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐯",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🦁",
+          "size": 0.2
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t3",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐮",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐷",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐸",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐵",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐮",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐷",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐭",
+          "size": 0.2,
+          "target": true
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐵",
+          "size": 0.2
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t4",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐔",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐧",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🦊",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐭",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐔",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐧",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🦊",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐻",
+          "size": 0.2,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t5",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐶",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐱",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐰",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐻",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🦁",
+          "size": 0.2,
+          "target": true
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐱",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐰",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐻",
+          "size": 0.2
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t6",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐼",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐨",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐯",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🦁",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐼",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐵",
+          "size": 0.2,
+          "target": true
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐯",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🦁",
+          "size": 0.2
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t7",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐮",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐷",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐸",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐵",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐮",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐷",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🐭",
+          "size": 0.2,
+          "target": true
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐵",
+          "size": 0.2
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t8",
+      "segments": [
+       {
+        "id": "study",
+        "label": "第一次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐔",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐧",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🦊",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐭",
+          "size": 0.2
+         }
+        }
+       },
+       {
+        "id": "rest",
+        "label": "休息",
+        "durationMs": 2000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "第二次看",
+        "durationMs": 4000,
+        "cross": false,
+        "contents": {
+         "tl": {
+          "type": "emoji",
+          "glyph": "🐔",
+          "size": 0.2
+         },
+         "tr": {
+          "type": "emoji",
+          "glyph": "🐧",
+          "size": 0.2
+         },
+         "bl": {
+          "type": "emoji",
+          "glyph": "🦊",
+          "size": 0.2
+         },
+         "br": {
+          "type": "emoji",
+          "glyph": "🐻",
+          "size": 0.2,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": true,
+    "shuffleContents": true,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true
+   },
+   "createdAtUtc": "2026-12-02T20:00:00",
+   "forms": []
+  }
+ ],
+ "assets": {}
+}

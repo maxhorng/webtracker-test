@@ -1,0 +1,9 @@
+{
+  "name": "眼動研究",
+  "short_name": "眼動研究",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
