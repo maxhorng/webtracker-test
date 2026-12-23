@@ -228,7 +228,6 @@
 </style>
 </head>
 <body>
-<div id="staticBanner">唯讀展示版：題庫內容為 2026-12-23 從研究電腦匯出的快照，可以瀏覽所有畫面，但不能儲存；不含測驗次數等施測資料。 <a href="../?set=test-chain-1223">實際做一次 12-23 測試題本 →</a></div>
 <header class="top"><div class="top-in">
   <a class="logo" href="#/"><span class="logo-mark"><i></i><i></i><i></i></span>題序</a>
   <nav class="tabs">
@@ -247,9 +246,7 @@
 <div id="picker" hidden></div>
 <div id="typeTip" role="tooltip" hidden></div>
 <div id="toast"></div>
-<style>a[href^="/research-admin/task-bank"]{display:none!important}
-#staticBanner{position:sticky;top:0;z-index:50;background:#fff4d6;border-bottom:1px solid #f0d58a;color:#5b4300;font-size:14px;padding:8px 16px;text-align:center}
-#staticBanner a{color:#5b4300;font-weight:700}</style>
+<style>a[href^="/research-admin/task-bank"]{display:none!important}</style>
 <script>
 // static-studio-v1: read-only. GET requests are answered from data.json; anything that would change the task bank is refused.
 const __data = fetch('data.json', { cache: 'no-store' }).then(r => r.json())
