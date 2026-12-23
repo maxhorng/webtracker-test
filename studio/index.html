@@ -135,7 +135,7 @@
   #typeTip { position:fixed; z-index:9; background:var(--bg); border:1px solid var(--brand-line); border-radius:16px; padding:16px 18px; box-shadow:0 16px 40px rgba(40,20,90,.18); font-size:13.5px; pointer-events:none; }
   #typeTip p { margin:4px 0 8px; } #typeTip ul { margin:4px 0 8px; padding-left:18px; } #typeTip li { margin:3px 0; }
   .tip-title { font-weight:800; font-size:16px; margin-bottom:10px; } .tip-h { font-weight:700; color:var(--brand); margin-top:10px; }
-  .tip-warn { background:var(--live-soft); color:var(--live); border-radius:10px; padding:7px 10px; }
+  .tip-pg { color:var(--muted); font-size:12.5px; } .tip-warn { background:var(--live-soft); color:var(--live); border-radius:10px; padding:7px 10px; }
   .fr-row { display:flex; align-items:center; gap:6px; } .fr-to { color:var(--muted); }
   .fr { margin:0; flex:1; min-width:0; text-align:center; } .fr figcaption { font-size:12px; color:var(--muted); margin-top:4px; }
   .fr-s { aspect-ratio:16/10; background:#808080; border-radius:8px; display:flex; align-items:center; justify-content:space-around; font-size:24px; color:#fff; position:relative; }
@@ -535,101 +535,113 @@ const ITEM_TYPES = [
 // The numbers come from those studies' own samples and devices (infrared trackers or human-coded video), not from this project.
 const fr = (inner, cap) => `<figure class="fr"><div class="fr-s">${inner}</div><figcaption>${cap}</figcaption></figure>`
 const cross = '<span class="fr-x">＋</span>'
+// Wording is for readers outside the project (researcher request 2026-12-23): plain language, each number re-checked against the local PDF text.
 const VPC_INFO = {
   frames: [fr(cross, '看中間十字'), fr('<span>🍎</span><span>🍎</span>', '熟悉期：兩張相同'), fr('<span>🍎</span><span class="fr-new">🐟</span>', '測驗期：舊圖＋新圖')],
-  task: '先看兩張相同的圖，之後出現一張看過的圖和一張新圖並排。自然地看就好，不用按鍵、不用回答（Crutcher 2009、Zola 2013 的指導語是「像看電視一樣」）。看新圖的時間比例越低，代表對舊圖的記憶越弱。',
+  task: '先看兩張一樣的圖。過一會兒，螢幕上會出現一張看過的圖和一張新的圖。像看電視一樣自然地看就好，不用按鍵，也不用回答。',
+  aim: '人通常會多看沒看過的東西。如果看新圖的時間沒有比較多，可能表示不太記得剛才那張圖。',
   sources: [
-    ['Crutcher et al. 2009', '紅外線眼動儀；延遲 2 分鐘時，MCI 看新圖 53%，正常對照 74%（MCI 只有 6 人）', 'p.5'],
-    ['Zola et al. 2013', '紅外線眼動儀；92 人追蹤 3 年，預測轉成 MCI／AD 的 AUC 0.903（作者有利益相關）', 'p.3'],
-    ['Bott et al. 2017', '健康高齡者 54 人；筆電鏡頭（人工判左右）與 Tobii 的看新圖比例相關 r = 0.88–0.92', 'p.6'],
+    ['Crutcher 等人，2009', '隔 2 分鐘再看時，健康長者有 74% 的時間在看新圖，輕度認知障礙（MCI）的人只有 53%，幾乎各看一半。不過 MCI 只有 6 人，人數很少。', '第 5 頁'],
+    ['Zola 等人，2013', '92 位長者做完測驗後追蹤 3 年。用測驗分數預測誰的認知狀況會變差，AUC 為 0.90，相當準。要留意：部分作者擁有這項技術的專利和公司股份。', '第 3、5 頁'],
+    ['Bott 等人，2017', '54 位健康長者同時用筆電鏡頭和專業眼動儀測，兩邊結果很接近（相關 0.88–0.92，1 代表完全一致）。但鏡頭畫面是由人工判斷看左邊還是右邊。', '第 1、6 頁'],
   ],
-  status: '本研究用 WebGazer 自動估計視線，信效度尚未驗證；上面的數字不能直接套用。',
+  status: '前兩篇用的是專業紅外線眼動儀，第三篇靠人工判讀。我們用一般鏡頭加上電腦自動判斷，準不準還在驗證，不能直接套用這些數字。',
 }
 const TYPE_INFO = {
   'vpc-pack': VPC_INFO, 'vpc-pool': VPC_INFO,
-  anti: {
+  'anti': {
     frames: [fr(cross, '看中間十字'), fr('<span class="fr-dot"></span><span class="fr-arrow">看這邊 →</span>', '紅點出現在一側'), fr('<span></span><span class="fr-eye">👁</span>', '眼睛看向另一側')],
-    task: '先看中間的十字；紅點出現在某一側時，不要看紅點，改看相反的另一側。第一眼看向紅點就算錯。有練習題。',
+    task: '先看中間的十字。紅點出現在一邊時，不要看紅點，要馬上看另一邊。一開始會先練習。',
+    aim: '看到東西突然出現，眼睛會自然看過去。這題看的是能不能忍住不看，也就是自我控制的能力。',
     sources: [
-      ['Kaufman et al. 2012', '筆電鏡頭（人工判讀）；輕度 AD 反向眼跳錯誤率平均 55%，明顯高於同齡對照（對象是輕度 AD，不是 MCI）', 'p.6'],
-      ['Opwonya et al. 2022', '統合分析：gap 條件下 MCI 錯誤率較高，效果量 SMD 0.55（5 篇）；本研究用的 step 條件證據較少', 'p.22'],
+      ['Kaufman 等人，2012', '用筆電鏡頭錄影、人工判讀。輕度阿茲海默症的人平均做錯 54%，同年齡的健康長者是 22%。受試者是阿茲海默症，不是輕度認知障礙。', '第 4 頁'],
+      ['Opwonya 等人，2022', '整理多篇研究後發現，輕度認知障礙（MCI）的人比健康長者容易做錯，差距屬於中等（合併 5 組資料）。這些研究的十字會先消失、紅點才出現，和我們的做法不同。', '第 22 頁'],
     ],
-    status: '本研究版本是試測，時間與題數是工程預設；用 WebGazer 判第一眼方向的準確度尚未驗證。',
+    status: '這題目前只是試做版。一般鏡頭能不能正確判斷「第一眼看哪邊」，還沒有驗證。',
   },
   'gen-stroop': {
     frames: [fr('<span class="fr-grid"><b style="color:#e53935">紅</b> <b style="color:#1e88e5">藍</b> <b style="color:#43a047">綠</b></span>', '一致：字義＝顏色'), fr('<span class="fr-grid"><b style="color:#1e88e5">紅</b> <b style="color:#43a047">藍</b> <b style="color:#e53935">綠</b></span>', '不一致：字義≠顏色')],
-    task: '畫面上是 3×3 的顏色詞。一致部分照字唸；不一致部分唸出字的「顏色」，不是字本身，各有限時。測驗頁會錄音（只存在研究電腦）。',
+    task: '畫面上有 9 個顏色詞。第一部分照字唸；第二部分字和顏色不一樣，要唸出「字的顏色」，不是唸那個字。兩部分都有時間限制，並且會錄音。',
+    aim: '字和顏色不一樣時，要忍住不照字唸。這題看的是專心和抗干擾的能力。',
     sources: [
-      ['Tisdale et al. 2025', '設計依據（第 5 項作業）；11 項作業合併分類 MCI 10 人、健康 29 人（自述分組），平均準確率 0.94，分不出 Stroop 單獨的貢獻', 'p.2、p.1、p.4'],
+      ['Tisdale 等人，2025', '我們參考這篇的做法。他們用一般電腦鏡頭讓人做 11 項眼動作業，合起來分辨輕度認知障礙（MCI）和健康的人，平均答對率 94%。但這只算有做完的 35 人，其中 MCI 只有 8 人，而且全部猜「健康」也能答對 77%。', '第 2、4 頁'],
     ],
-    status: '眼動版 Stroop 的信度與 MCI 效度本機無文獻；本研究用 webcam 量，尚未驗證。',
+    status: '94% 是 11 項作業合起來的結果，不知道這一題單獨有多少幫助。在我們引用的文獻中，還沒有「用眼動版的這題分辨 MCI」的證據。',
   },
   'gen-explore': {
     frames: [fr('<span class="fr-box">找：鑰匙</span>', '提示要找的物件'), fr('<span class="fr-grid">🔑☕<br>📕🕶</span>', '看著那個物件'), fr('<span class="fr-grid">🔑☕<br>📕🕶</span>', '最後自由看圖')],
-    task: '畫面有 4 個物件；依提示找到指定的物件並一直看著它，共找 3 個，最後自由地看整張圖。',
+    task: '畫面上有 4 個物件。先依照提示找到指定的物件並一直看著它，共找 3 次；最後自由地看整個畫面。',
+    aim: '看找東西時能不能找到目標，以及自由看的時候會先看哪裡、看多久。',
     sources: [
-      ['Tisdale et al. 2025', '設計依據（第 6 項作業）；文中說自由探索屬於較有鑑別力的作業，但只有多作業合併分類，沒有這一項單獨的數字', 'p.2、p.4'],
+      ['Tisdale 等人，2025', '我們參考這篇的做法。作者提到，「自由看圖」是比較能看出輕度認知障礙（MCI）和健康的人有差別的作業之一，但沒有公布這一項單獨的準確度。', '第 2、4 頁'],
     ],
-    status: '信度本機無文獻，MCI 效度也沒有單獨數字；本研究用 webcam 量，尚未驗證。',
+    status: '原研究用一張完整的圖片，我們是把 4 張物件圖排在一起，畫面並不相同。效果還沒有驗證。',
   },
   'gen-extreme': {
     frames: [fr(cross, '看中間'), fr('<span class="fr-arrow">← 看最左</span><span></span>', '往最左看'), fr('<span></span><span class="fr-arrow">看最右 →</span>', '往最右看、再快速來回')],
-    task: '頭不動，眼睛往最左、最右看，再快速左右來回。看的時候畫面上沒有東西。',
+    task: '頭不要動，只用眼睛往最左邊看、往最右邊看，再快速左右來回看。這時畫面上不會有東西。',
+    aim: '確認鏡頭能不能分辨眼睛看左邊和看右邊。',
     sources: [
-      ['Tisdale et al. 2025', '設計依據（第 2 項作業）；只有多作業合併分類', 'p.2'],
+      ['Tisdale 等人，2025', '我們參考這篇的做法。他們把它當成 11 項作業的其中一項，沒有公布這一項單獨的結果。', '第 2 頁'],
     ],
-    status: '信度與效度本機都無文獻；目前只能當資料品質檢查（看視線估計的左右範圍夠不夠）。',
+    status: '在我們引用的文獻中，沒有這題單獨能分辨輕度認知障礙（MCI）的證據。目前只用來檢查收到的資料品質好不好。',
   },
   'gen-saccade': {
     frames: [fr(cross, '看中間十字'), fr('<span class="fr-x">⭐</span><span></span>', '目標出現'), fr('<span></span><span class="fr-x">⭐</span>', '消失後換位置出現')],
-    task: '目標出現幾秒，消失後在別的位置出現；眼睛跟著看目標就好。',
+    task: '目標會出現幾秒，消失後換到別的位置。眼睛跟著看過去就好。',
+    aim: '看眼睛有沒有移到目標上，並且停在那裡。',
     sources: [
-      ['Tisdale et al. 2025', '設計依據（第 4 項作業）', 'p.2'],
-      ['Valliappan et al. 2020', '中央注視 800 ms → 目標 1000 ms 的流程（圖 3）；手機量到的潛伏期約 210 ms，與文獻相符（建構效度）', 'p.4、p.3'],
-      ['Lai et al. 2020', '潛伏期再測 ICC 0.76，但用 iPhone 240 fps、健康者 11 人；本研究 15–30 fps 不適用，所以不算潛伏期', 'p.9、p.4'],
-      ['Opwonya et al. 2022', '反證：統合分析中 MCI 順向眼跳潛伏期與對照無差（gap SMD 0.09）', 'p.21'],
+      ['Tisdale 等人，2025', '我們參考這篇的做法：目標出現 3 秒後換位置，一共 8 次。', '第 2 頁'],
+      ['Valliappan 等人，2020', '用手機鏡頭量到，眼睛平均 0.21 秒後開始移向目標，和過去用專業設備的結果相近。', '第 3 頁'],
+      ['Lai 等人，2020', '用手機每秒拍 240 張的慢動作錄影，11 位健康的人重複測，反應時間大致穩定（一致性 0.76，1 代表完全一致）。', '第 2、9 頁'],
+      ['Opwonya 等人，2022', '整理多篇研究後發現，輕度認知障礙（MCI）的人看向目標的反應時間，和健康長者沒有明顯差別。', '第 21 頁'],
     ],
-    status: '本研究取樣率不夠算潛伏期，只看視線有沒有到目標；用 webcam 量的信度與 MCI 效度尚未驗證。',
+    status: '我們的鏡頭每秒大約只有 15–30 張，太慢，量不準反應時間，所以不計算；只看有沒有看到目標。這題也不能單獨用來判斷 MCI。',
   },
   'gen-vismet': {
     frames: [fr('<span class="fr-grid">🛋🪴<br>🖼📺</span>', '場景看 5 秒'), fr(cross, '約 1 分鐘後'), fr('<span class="fr-grid">🛋<b class="fr-new">　</b><br>🖼📺</span>', '再看：少了或多了一個物件')],
-    task: '每張場景圖看 5 秒，只要欣賞圖片，不用記也不用回答；約 1 分鐘後再看一次，其中一個物件被拿掉或加上。分析看視線有沒有多停在改動的地方。',
+    task: '先看一組場景圖，每張 5 秒，只要欣賞就好。大約 1 分鐘後再看一次，圖裡會少一樣或多一樣東西。不用找，也不用回答。',
+    aim: '記得原本畫面的人，通常會多看有改變的地方。',
     sources: [
-      ['Haque et al. 2019', '原始版：紅外線眼動儀 296 人（MCI 74），預測臨床診斷 AUC 0.85，與延遲回憶 r = 0.37–0.41', 'p.5–6'],
-      ['Haque et al. 2021', 'iPad 鏡頭版：以 MoCA ≤ 24 分組 AUC 0.70，校正誤差 ≤ 2 cm 時 0.76，與 MoCA r = 0.32', 'p.3、p.7'],
+      ['Haque 等人，2019', '296 人用專業紅外線眼動儀測（其中輕度認知障礙（MCI） 74 人、阿茲海默症 40 人）。分辨「健康」和「MCI 或阿茲海默症」的 AUC 為 0.85。', '第 5、6 頁'],
+      ['Haque 等人，2021', '改用 iPad 鏡頭測，找出認知測驗（MoCA）分數偏低的人，AUC 為 0.70；只算校準比較準的人，提高到 0.76。', '第 7 頁'],
     ],
-    status: '兩篇都沒有再測信度。有 MCI 組的證據來自紅外線眼動儀，iPad 版用 MoCA 切點分組；webcam 版尚待本研究驗證。',
+    status: '這兩篇都沒有檢查同一個人重測時結果穩不穩定。我們的圖片和眼動工具也和原研究不同，效果還沒有驗證。',
   },
   'gen-reading': {
     frames: [fr('<span class="fr-box">題目</span>', '先看題目'), fr('<span class="fr-grid" style="font-size:12px">▭▭▭<br><b class="fr-new">▭▭▭</b><br>▭▭▭</span>', '讀文章（答案在某一段）'), fr('<span class="fr-box">A B C</span>', '看選項')],
-    task: '看題目、讀一段文章，再看選項；記錄視線停在答案所在段落的時間。測驗頁沒有作答按鈕，不記錄答對與否。',
+    task: '先看題目，再讀一段文章找答案，最後看選項。目前不用作答，只記錄眼睛看哪裡。',
+    aim: '看讀的人有沒有把時間花在「有答案的那一段」。',
     sources: [
-      ['Valliappan et al. 2020', '設計依據（Study 4）；看相關段落的時間比例與題目難度 r = −0.72（建構效度）', 'p.6–7'],
+      ['Valliappan 等人，2020', '用手機鏡頭測。題目越難，看「有答案那一段」的時間比例越少（相關 −0.72；越接近 −1，表示這種關係越明顯）。', '第 7 頁'],
     ],
-    status: '該研究量的是閱讀理解，不是 MCI；信度本機無文獻，與 MCI 的關係也無文獻。',
+    status: '這篇研究的是閱讀理解，不是輕度認知障礙（MCI），所以不能用來說明這題能分辨 MCI。',
   },
-  pursuit: {
+  'pursuit': {
     frames: [fr(cross, '看中間十字'), fr('<span class="fr-dot" style="background:#43a047"></span><span class="fr-arrow">← →</span>', '綠點左右來回'), fr('<span class="fr-dot" style="background:#43a047"></span><span class="fr-arrow">↻</span>', '綠點繞圓')],
-    task: '頭不動，用眼睛跟著移動的綠點，先水平線再圓形（順序可改）。目前只收資料、不算分數。',
+    task: '頭不要動，用眼睛跟著移動的綠點。綠點會左右移動，也會繞圓圈。',
+    aim: '看眼睛能不能平穩地跟著東西移動。',
     sources: [
-      ['Tisdale et al. 2025', '設計依據（第 3 項作業）；只有圖示「MCI 相位落後」，沒有統計數字', 'p.2、p.3–4'],
-      ['Valliappan et al. 2020', '手機追視誤差 0.39 cm（可行性）', 'p.3'],
-      ['Semmelmann & Weigelt 2018', 'WebGazer 偏移約 214 px，速度估計偏高', 'p.11'],
-      ['Lin et al. 2024', 'VR 頭盔 120 Hz、1481 人，追視加眼跳、步態、雙重作業合併分 MCI 的 AUC 0.742；用「在目標 2° 內的時間比例」，webcam 誤差約 4° 以上，不能照搬', 'p.8'],
+      ['Tisdale 等人，2025', '我們參考這篇的做法。從圖上看，輕度認知障礙（MCI）的人和繞圓的點不太同步，但作者沒有針對這一點公布檢定數字。', '第 2、3 頁'],
+      ['Valliappan 等人，2020', '用手機鏡頭測，視線和移動的點平均只差 0.39 公分，表示手機鏡頭有機會做這種測驗。', '第 3 頁'],
+      ['Semmelmann 與 Weigelt，2018', '用和我們相同的工具（WebGazer），看得出眼睛有跟著點走，但位置平均差約 214 像素，量到的速度也比實際快將近一倍。', '第 11 頁'],
+      ['Lin 等人，2024', '60 歲以上長者戴 VR 頭盔測眼動（993 人完成追視），再加上走路測驗，而且邊做邊分心做另一件事。三種眼動加走路全部合起來，分辨 MCI 和健康的人，AUC 為 0.74；其中有一項眼動只有 392 人做完，所以這個結果的人數比較少。', '第 3、8 頁'],
     ],
-    status: '研究級儀器的效果也只中等；本研究先存原始軌跡與綠點位置，指標之後離線定義，信效度尚未驗證。',
+    status: '我們目前只記錄資料，不打分數。鏡頭量到的速度不準，要用什麼方式評分還沒有決定。',
   },
-  spot: {
+  'spot': {
     frames: [fr('<span class="fr-grid">🐶🌳<br>🏠🚗</span>', '先看原圖'), fr(cross, '十字'), fr('<span class="fr-grid">🐶🌳<br>🏠<b class="fr-new">🚙</b></span>', '再看：一個象限被改了')],
-    task: '先看一張圖，之後再看同一張圖，但其中一個象限的東西被改了。自然地看就好，不用回答；分析看視線有沒有多停在被改動的象限。',
+    task: '先看一張圖，之後再看一次，但其中一角的東西被換掉了。自然地看就好，不用回答。',
+    aim: '看視線有沒有多停在被換掉的那一角。',
     sources: [],
-    status: '本機沒有可以直接支持這個題型的文獻，這是本研究自訂的題型，信效度尚未驗證。',
+    status: '這是我們自己設計的題型，還沒有文獻可以支持，效果也還沒有驗證。',
   },
-  aoi: {
+  'aoi': {
     frames: [fr('<span class="fr-box">文字</span><span class="fr-box">🖼</span>', '自己畫區域'), fr('<span class="fr-box">A</span><span class="fr-box">B</span>', '每段畫面放內容')],
-    task: '依你設計的版面而定：每一段畫面在你畫的區域放文字或圖片，受試者照指導語觀看。',
+    task: '由出題的人決定：可以自己畫區域，放上文字、表情符號或圖片。',
+    aim: '看受試者先看哪一區、每一區看多久。可以用在海報、網頁、教材等各種畫面。',
     sources: [],
-    status: '這是製作工具，不是單一測驗；信效度取決於你做出來的題目，需各自驗證。',
+    status: '這是出題工具，不是一種固定的測驗。做出來的題目準不準，要由出題的人自己驗證。',
   },
 }
 function typeTipHtml(key) {
@@ -637,9 +649,11 @@ function typeTipHtml(key) {
   return `<div class="tip-title">${esc(t.icon)} ${esc(t.name)}</div>
     <div class="fr-row">${info.frames.join('<span class="fr-to">→</span>')}</div>
     <div class="tip-h">受試者要做什麼</div><p>${esc(info.task)}</p>
-    <div class="tip-h">文獻依據與信效度</div>
-    ${info.sources.length ? `<ul>${info.sources.map(([who, what, pg]) => `<li><b>${esc(who)}</b>（${esc(pg)}）：${esc(what)}</li>`).join('')}</ul>` : ''}
-    <p class="tip-warn">${esc(info.status)}</p>`
+    <div class="tip-h">想了解什麼</div><p>${esc(info.aim)}</p>
+    <div class="tip-h">過去的研究怎麼說</div>
+    ${info.sources.length ? `<ul>${info.sources.map(([who, what, pg]) => `<li><b>${esc(who)}</b>：${esc(what)}<span class="tip-pg">（${esc(pg)}）</span></li>`).join('')}</ul>` : ''}
+    ${info.sources.some(x => x[1].includes('AUC')) ? '<p class="tip-pg">AUC 是分辨能力的分數：0.5 等於亂猜，1 代表完全分對。</p>' : ''}
+    <p class="tip-warn"><b>請注意：</b>${esc(info.status)}</p>`
 }
 let tipTimer = 0
 function showTypeTip(row) {
@@ -3088,7 +3102,7 @@ const GEN_SPECS = {
 }
 // ---------- reliability / validity evidence per task (from _研究資料/引用文獻.md section 2026-12-23; local PDFs only, pages checked) ----------
 const TASK_EVIDENCE = {
-  stroop: { design: 'Tisdale 等 2025 p.2 第 5 項', rel: '本機無文獻', val: '只有 Tisdale 11 項作業合併分類（MCI 10、健康 29，自述分組；平均準確率 0.94，p.1、p.4），分不出 Stroop 單獨的貢獻', mci: '眼動版 Stroop 在 MCI 本機無文獻' },
+  stroop: { design: 'Tisdale 等 2025 p.2 第 5 項', rel: '本機無文獻', val: '只有 Tisdale 11 項作業合併分類（自述分組；平均準確率 0.94 只算做完全程的 MCI 8 人、健康 27 人，全部猜健康的基準是 0.77；含未做完的 39 人時最佳為 0.88，p.2 表 1、p.4 表 3），分不出 Stroop 單獨的貢獻', mci: '眼動版 Stroop 在 MCI 本機無文獻' },
 
   explore: { design: 'Tisdale 等 2025 p.2 第 6 項', rel: '本機無文獻', val: 'Tisdale 多作業合併分類；p.4 寫自由探索屬於較有鑑別力的作業，但沒有單獨數字', mci: '無單獨數字' },
   extreme: { design: 'Tisdale 等 2025 p.2 第 2 項', rel: '本機無文獻', val: '本機無文獻', mci: '無；只能當資料品質檢查（左右範圍）' },
@@ -3096,7 +3110,7 @@ const TASK_EVIDENCE = {
   vismet: { design: 'Haque 等 2021 p.3 II-D；原始版 Haque 等 2019 p.6（98）：只說「欣賞」、每張 5 秒、圖間 1 秒十字、約 1 分鐘後看改圖、只改非中央位置', rel: '本機無文獻（兩篇都沒有再測）', val: '已知組：Haque 2019 紅外線眼動儀 EyeTribe、296 人（MCI 74），預測臨床診斷 AUC 0.85（p.5／97），與延遲回憶 r = 0.37–0.41；Haque 2021 iPad 版以 MoCA ≤ 24 分組 AUC 0.70，校正誤差 ≤ 2 cm 時 0.76，與 MoCA r = 0.32（p.7）', mci: '有 MCI 組的證據來自紅外線眼動儀；iPad 版用 MoCA 切點分組。webcam 版尚待本研究驗證' },
 
   reading: { design: 'Valliappan 等 2020 Study 4（p.6–7）', rel: '本機無文獻', val: '建構：看相關段落的比例與題目難度 r = −0.72（p.7）', mci: '無關（該研究量閱讀理解）' },
-  pursuit: { design: 'Tisdale 等 2025 p.2 第 3 項；Valliappan 等 2020 p.3', rel: '本機無文獻（webcam 追視）', val: '可行性：Valliappan 2020 追視誤差 0.39 cm（p.3，手機）；Semmelmann & Weigelt 2018 WebGazer 偏移約 214 px、速度估計偏高（p.11）。研究級儀器：Lin 2024 VR 頭盔 120 Hz、1481 人，追視和眼跳、步態、雙重作業合併分 MCI 的 AUC 0.742（p.8／1096）；Goset 2026 EyeLink 1000 Hz（長新冠，不是 MCI）只用眼動 AUC 0.48–0.72', mci: '研究級儀器的效果也只中等。Lin 用「在目標 2° 內的時間比例」，但 webcam 誤差約 4° 以上，不能照搬；本研究先存原始軌跡與目標位置，指標之後離線定義' },
+  pursuit: { design: 'Tisdale 等 2025 p.2 第 3 項；Valliappan 等 2020 p.3', rel: '本機無文獻（webcam 追視）', val: '可行性：Valliappan 2020 追視誤差 0.39 cm（p.3，手機）；Semmelmann & Weigelt 2018 WebGazer 偏移約 214 px、速度估計偏高（p.11）。研究級儀器：Lin 2024 VR 頭盔 120 Hz、收案 1481 人（追視 993 人、反向眼跳 392 人完成，p.3），追視和眼跳、步態、雙重作業合併分 MCI 的 AUC 0.742（p.8／1096）；Goset 2026 EyeLink 1000 Hz（長新冠，不是 MCI）只用眼動 AUC 0.48–0.72', mci: '研究級儀器的效果也只中等。Lin 用「在目標 2° 內的時間比例」，但 webcam 誤差約 4° 以上，不能照搬；本研究先存原始軌跡與目標位置，指標之後離線定義' },
 
 }
 function edEvidenceHtml(k) {
