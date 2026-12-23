@@ -1,0 +1,1400 @@
+{
+ "snapshot": "task-bank-snapshot-v1",
+ "exportedAtUtc": "2026-12-23T06:17:08.270Z",
+ "from": "http://127.0.0.1:5288",
+ "version": "task-bank-v3",
+ "setKey": "papers-c-1223",
+ "setVersion": 1,
+ "title": "試做 C：VisMET 場景改變記憶（12/23）",
+ "status": "active",
+ "locked": false,
+ "publishedAtUtc": null,
+ "workflow": {
+  "schema": "task-set-workflow-v1",
+  "steps": [
+   {
+    "id": "st1",
+    "type": "calibration-9pt",
+    "label": "九點校準"
+   },
+   {
+    "id": "st2",
+    "type": "task",
+    "itemKey": "vismet-scene-change",
+    "version": 3,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "VisMET"
+   },
+   {
+    "id": "st3",
+    "type": "report",
+    "label": "結束測驗生成報告"
+   }
+  ]
+ },
+ "items": [
+  {
+   "itemKey": "vismet-scene-change",
+   "version": 3,
+   "categoryKey": "memory",
+   "taskKind": "aoi-layout",
+   "title": "VisMET 場景改變記憶（Haque 2021）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "O1",
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.2,
+      "h": 0.4
+     },
+     {
+      "id": "O2",
+      "x": 0.28,
+      "y": 0.06,
+      "w": 0.2,
+      "h": 0.4
+     },
+     {
+      "id": "O3",
+      "x": 0.52,
+      "y": 0.06,
+      "w": 0.2,
+      "h": 0.4
+     },
+     {
+      "id": "O4",
+      "x": 0.76,
+      "y": 0.06,
+      "w": 0.2,
+      "h": 0.4
+     }
+    ],
+    "trials": [
+     {
+      "id": "s1",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 1 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "d1368ace176dc3d1614a11e9f8e193428f92521dc258964bc34abb0ea7b5bb9a",
+          "target": true
+         },
+         "O2": {
+          "type": "image",
+          "asset": "7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 2 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "38b1534c4e1f1bd89c8372ba9533c388de56eb2a512d80649f8b6484ffe40edc",
+          "target": true
+         },
+         "O3": {
+          "type": "image",
+          "asset": "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s3",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 3 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc",
+          "target": true
+         },
+         "O2": {
+          "type": "image",
+          "asset": "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s4",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 4 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "e5761a38477e02c7569daaef89849d32d29b4bbc6d919e0d8b9e7272841b20ab",
+          "target": true
+         },
+         "O1": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s5",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 5 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "649393ed8c760604f8704f20eeb5b3dce0b746465289e6e72f3375c117af0658",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s6",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 6 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "a12277ba58fcfc95abaecd10ce58f22054f3cc8c774cbb417a7cf9893a02b237",
+          "target": true
+         },
+         "O3": {
+          "type": "image",
+          "asset": "48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s7",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 7 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "6ee6401d9ecf59a2ef9fdfab092e33826ac51da0d910176bcfa474d36126e2c2"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "O4": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s8",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 8 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "ab4a05dfdb06d3e8651feb2afe0e52a83fb23b88232c53bca3e40db869cc498b"
+         },
+         "O3": {
+          "type": "image",
+          "asset": "4d61d35141575c153d0b007533049a3244036afdd64ac93840b876a375a0e3c2",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s9",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 9 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d"
+         },
+         "O2": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s10",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 10 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b",
+          "target": true
+         },
+         "O4": {
+          "type": "image",
+          "asset": "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x1",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 1 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc"
+         },
+         "O4": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x2",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 2 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x3",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 3 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a"
+         },
+         "O3": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x4",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 4 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "O2": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x5",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 5 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x6",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 6 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x7",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 7 第二次（加上一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "6ee6401d9ecf59a2ef9fdfab092e33826ac51da0d910176bcfa474d36126e2c2"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x8",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 8 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "ab4a05dfdb06d3e8651feb2afe0e52a83fb23b88232c53bca3e40db869cc498b"
+         },
+         "O3": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x9",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 9 第二次（加上一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x10",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 10 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s11",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 11 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "e8f680eb694629c1d2ebc684636ecdee8b740f451c5da99861bb043deb0da29a"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d"
+         },
+         "O4": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s12",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 12 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "a050a774e0f40310f5ac9f99df837a24812569911f5a4da70f9eb25b5bc3e7e9"
+         },
+         "O3": {
+          "type": "image",
+          "asset": "7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4",
+          "target": true
+         },
+         "O2": {
+          "type": "image",
+          "asset": "1b45cfb3f84b498dfea4fba4f94ba2f80d05835c8a7d865bd233ce25cd5ca714"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s13",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 13 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0"
+         },
+         "O4": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s14",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 14 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "ddba5c9c3d4b94560eed165f1a815c01c2041c8f6690829791bfbb4a099693cc"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "b07561d457f3e87a8e82bd40ae18e67679316f094fdceb4c1c9371e7ec925d1b"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "b3011108e0860d7812dda3ea1325c7e55e1a5d6b17a340b8b009ce5921df2ba1"
+         },
+         "O2": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s15",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 15 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c",
+          "target": true
+         },
+         "O1": {
+          "type": "image",
+          "asset": "e423677746f1b05554ade1c06be42367f4da29070a89823a0797a515a1c5bfa0"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s16",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 16 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "44a9683721be909fa151c0fd6e87a10a8dc6307af0265bdb06574d8fa9abcf58"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "43a1be203ae68dc65ba08bccc2d635c0384ed011798b782319e8d9578a99704e",
+          "target": true
+         },
+         "O1": {
+          "type": "image",
+          "asset": "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s17",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 17 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "64b5df60ca283521fd76d2ad750ccfdc4e81b0565559ef43499bcee99936f5d3"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s18",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 18 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "f7b136a5d43b0c515028dff66658e90e138ec2219ff9e558f720c94e7c2e89cd"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s19",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 19 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "dbdfc46fd4362db2add3bbf2f22057c6a5f7f67d59235d762e1fbe8478f7bd09"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "90d95e999fecb1a31103b5ab9be88e27785498ec1aac3b6f25eeb59cbd0acbc2",
+          "target": true
+         },
+         "O3": {
+          "type": "image",
+          "asset": "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s20",
+      "segments": [
+       {
+        "id": "study",
+        "label": "場景 20 第一次",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f"
+         },
+         "O2": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x11",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 11 第二次（加上一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "e8f680eb694629c1d2ebc684636ecdee8b740f451c5da99861bb043deb0da29a"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x12",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 12 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "a050a774e0f40310f5ac9f99df837a24812569911f5a4da70f9eb25b5bc3e7e9"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "1b45cfb3f84b498dfea4fba4f94ba2f80d05835c8a7d865bd233ce25cd5ca714"
+         },
+         "O3": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x13",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 13 第二次（加上一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x14",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 14 第二次（加上一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "ddba5c9c3d4b94560eed165f1a815c01c2041c8f6690829791bfbb4a099693cc"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "b07561d457f3e87a8e82bd40ae18e67679316f094fdceb4c1c9371e7ec925d1b"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "b3011108e0860d7812dda3ea1325c7e55e1a5d6b17a340b8b009ce5921df2ba1"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "50ca9c5b96b2d85fef11356ba080231e057ed9847149112ce219cc38b63aca0f",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x15",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 15 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O1": {
+          "type": "image",
+          "asset": "e423677746f1b05554ade1c06be42367f4da29070a89823a0797a515a1c5bfa0"
+         },
+         "O4": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x16",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 16 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "44a9683721be909fa151c0fd6e87a10a8dc6307af0265bdb06574d8fa9abcf58"
+         },
+         "O1": {
+          "type": "image",
+          "asset": "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674"
+         },
+         "O4": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x17",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 17 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "64b5df60ca283521fd76d2ad750ccfdc4e81b0565559ef43499bcee99936f5d3"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x18",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 18 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O2": {
+          "type": "image",
+          "asset": "f7b136a5d43b0c515028dff66658e90e138ec2219ff9e558f720c94e7c2e89cd"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x19",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 19 第二次（拿掉一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O4": {
+          "type": "image",
+          "asset": "dbdfc46fd4362db2add3bbf2f22057c6a5f7f67d59235d762e1fbe8478f7bd09"
+         },
+         "O3": {
+          "type": "image",
+          "asset": "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54"
+         },
+         "O1": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "x20",
+      "segments": [
+       {
+        "id": "test",
+        "label": "場景 20 第二次（加上一個）",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "O3": {
+          "type": "image",
+          "asset": "3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a"
+         },
+         "O4": {
+          "type": "image",
+          "asset": "574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f"
+         },
+         "O2": {
+          "type": "image",
+          "asset": "7e7132257178142082a6d6115d316fdbae36b111daca763f0b2521415cbcea65",
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "background": "gray-128",
+    "driftCorrection": "trial-cross",
+    "introCard": [
+     "接下來會看到一些圖片，請放輕鬆欣賞。",
+     "每張圖前面會先出現十字，請先看十字。"
+    ],
+    "memoryLinks": [
+     {
+      "study": "s1:study",
+      "test": "x1:test"
+     },
+     {
+      "study": "s2:study",
+      "test": "x2:test"
+     },
+     {
+      "study": "s3:study",
+      "test": "x3:test"
+     },
+     {
+      "study": "s4:study",
+      "test": "x4:test"
+     },
+     {
+      "study": "s5:study",
+      "test": "x5:test"
+     },
+     {
+      "study": "s6:study",
+      "test": "x6:test"
+     },
+     {
+      "study": "s7:study",
+      "test": "x7:test"
+     },
+     {
+      "study": "s8:study",
+      "test": "x8:test"
+     },
+     {
+      "study": "s9:study",
+      "test": "x9:test"
+     },
+     {
+      "study": "s10:study",
+      "test": "x10:test"
+     },
+     {
+      "study": "s11:study",
+      "test": "x11:test"
+     },
+     {
+      "study": "s12:study",
+      "test": "x12:test"
+     },
+     {
+      "study": "s13:study",
+      "test": "x13:test"
+     },
+     {
+      "study": "s14:study",
+      "test": "x14:test"
+     },
+     {
+      "study": "s15:study",
+      "test": "x15:test"
+     },
+     {
+      "study": "s16:study",
+      "test": "x16:test"
+     },
+     {
+      "study": "s17:study",
+      "test": "x17:test"
+     },
+     {
+      "study": "s18:study",
+      "test": "x18:test"
+     },
+     {
+      "study": "s19:study",
+      "test": "x19:test"
+     },
+     {
+      "study": "s20:study",
+      "test": "x20:test"
+     }
+    ],
+    "generator": {
+     "rule": "vismet-generator-v2",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:16:08.769Z",
+     "seed": "vismet",
+     "slotMode": "auto",
+     "changeable": [
+      "O1",
+      "O2",
+      "O3",
+      "O4"
+     ],
+     "source": "Haque et al. 2021 p.3 (20 scenes, 5 s each, the same scene about one minute later with one object added in 6 or removed in 14, instruction only \"enjoy the images\", images on the top half of the screen near the camera, 2-5 objects); p.4 (critical region of the added / removed object: viewing time and whether it was viewed)",
+     "scenes": [
+      {
+       "n": 1,
+       "type": "removed",
+       "objects": [
+        "O4:d1368ace176dc3d1614a11e9f8e193428f92521dc258964bc34abb0ea7b5bb9a",
+        "O2:7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc"
+       ],
+       "change": "O4"
+      },
+      {
+       "n": 2,
+       "type": "removed",
+       "objects": [
+        "O1:38b1534c4e1f1bd89c8372ba9533c388de56eb2a512d80649f8b6484ffe40edc",
+        "O3:47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 3,
+       "type": "removed",
+       "objects": [
+        "O3:0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc",
+        "O2:fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a"
+       ],
+       "change": "O3"
+      },
+      {
+       "n": 4,
+       "type": "removed",
+       "objects": [
+        "O2:e5761a38477e02c7569daaef89849d32d29b4bbc6d919e0d8b9e7272841b20ab",
+        "O1:4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+       ],
+       "change": "O2"
+      },
+      {
+       "n": 5,
+       "type": "removed",
+       "objects": [
+        "O3:fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8",
+        "O1:649393ed8c760604f8704f20eeb5b3dce0b746465289e6e72f3375c117af0658"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 6,
+       "type": "removed",
+       "objects": [
+        "O1:a12277ba58fcfc95abaecd10ce58f22054f3cc8c774cbb417a7cf9893a02b237",
+        "O3:48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 7,
+       "type": "added",
+       "objects": [
+        "O3:d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61",
+        "O2:6ee6401d9ecf59a2ef9fdfab092e33826ac51da0d910176bcfa474d36126e2c2",
+        "O1:df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+       ],
+       "change": "O4",
+       "added": "e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18"
+      },
+      {
+       "n": 8,
+       "type": "removed",
+       "objects": [
+        "O4:ab4a05dfdb06d3e8651feb2afe0e52a83fb23b88232c53bca3e40db869cc498b",
+        "O3:4d61d35141575c153d0b007533049a3244036afdd64ac93840b876a375a0e3c2"
+       ],
+       "change": "O3"
+      },
+      {
+       "n": 9,
+       "type": "added",
+       "objects": [
+        "O3:0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85",
+        "O1:db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d"
+       ],
+       "change": "O2",
+       "added": "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b"
+      },
+      {
+       "n": 10,
+       "type": "removed",
+       "objects": [
+        "O1:80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b",
+        "O4:dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 11,
+       "type": "added",
+       "objects": [
+        "O1:e8f680eb694629c1d2ebc684636ecdee8b740f451c5da99861bb043deb0da29a",
+        "O2:1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d"
+       ],
+       "change": "O4",
+       "added": "990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243"
+      },
+      {
+       "n": 12,
+       "type": "removed",
+       "objects": [
+        "O1:a050a774e0f40310f5ac9f99df837a24812569911f5a4da70f9eb25b5bc3e7e9",
+        "O3:7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4",
+        "O2:1b45cfb3f84b498dfea4fba4f94ba2f80d05835c8a7d865bd233ce25cd5ca714"
+       ],
+       "change": "O3"
+      },
+      {
+       "n": 13,
+       "type": "added",
+       "objects": [
+        "O3:30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48",
+        "O1:ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce",
+        "O2:26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0"
+       ],
+       "change": "O4",
+       "added": "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013"
+      },
+      {
+       "n": 14,
+       "type": "added",
+       "objects": [
+        "O3:ddba5c9c3d4b94560eed165f1a815c01c2041c8f6690829791bfbb4a099693cc",
+        "O4:b07561d457f3e87a8e82bd40ae18e67679316f094fdceb4c1c9371e7ec925d1b",
+        "O1:b3011108e0860d7812dda3ea1325c7e55e1a5d6b17a340b8b009ce5921df2ba1"
+       ],
+       "change": "O2",
+       "added": "50ca9c5b96b2d85fef11356ba080231e057ed9847149112ce219cc38b63aca0f"
+      },
+      {
+       "n": 15,
+       "type": "removed",
+       "objects": [
+        "O4:ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c",
+        "O1:e423677746f1b05554ade1c06be42367f4da29070a89823a0797a515a1c5bfa0"
+       ],
+       "change": "O4"
+      },
+      {
+       "n": 16,
+       "type": "removed",
+       "objects": [
+        "O2:44a9683721be909fa151c0fd6e87a10a8dc6307af0265bdb06574d8fa9abcf58",
+        "O4:43a1be203ae68dc65ba08bccc2d635c0384ed011798b782319e8d9578a99704e",
+        "O1:ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674"
+       ],
+       "change": "O4"
+      },
+      {
+       "n": 17,
+       "type": "removed",
+       "objects": [
+        "O2:64b5df60ca283521fd76d2ad750ccfdc4e81b0565559ef43499bcee99936f5d3",
+        "O1:3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 18,
+       "type": "removed",
+       "objects": [
+        "O2:f7b136a5d43b0c515028dff66658e90e138ec2219ff9e558f720c94e7c2e89cd",
+        "O1:a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 19,
+       "type": "removed",
+       "objects": [
+        "O4:dbdfc46fd4362db2add3bbf2f22057c6a5f7f67d59235d762e1fbe8478f7bd09",
+        "O1:90d95e999fecb1a31103b5ab9be88e27785498ec1aac3b6f25eeb59cbd0acbc2",
+        "O3:d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54"
+       ],
+       "change": "O1"
+      },
+      {
+       "n": 20,
+       "type": "added",
+       "objects": [
+        "O3:3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a",
+        "O4:574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f"
+       ],
+       "change": "O2",
+       "added": "7e7132257178142082a6d6115d316fdbae36b111daca763f0b2521415cbcea65"
+      }
+     ],
+     "roundSize": 10,
+     "approxDelaySec": 60,
+     "scene": "two to five library pictures in the slots stand in for one scene picture (auto = the four upper slots; custom = slots placed by the author); the critical region is that slot (rectangle, not the paper's ellipse); changeable = the slots allowed to change",
+     "scoring": "target share in the test segment = viewing of the critical region; whether it was viewed = any eligible sample inside it (AOI analysis); tablet estimates in the paper were 18-26% lower than an eye tracker (p.5)"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:16:15.1573758",
+   "forms": []
+  }
+ ],
+ "assets": {
+  "d1368ace176dc3d1614a11e9f8e193428f92521dc258964bc34abb0ea7b5bb9a": "assets/d1368ace176dc3d1614a11e9f8e193428f92521dc258964bc34abb0ea7b5bb9a.jpg",
+  "7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc": "assets/7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc.jpg",
+  "38b1534c4e1f1bd89c8372ba9533c388de56eb2a512d80649f8b6484ffe40edc": "assets/38b1534c4e1f1bd89c8372ba9533c388de56eb2a512d80649f8b6484ffe40edc.jpg",
+  "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead": "assets/47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead.jpg",
+  "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc": "assets/0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc.jpg",
+  "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a": "assets/fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a.jpg",
+  "e5761a38477e02c7569daaef89849d32d29b4bbc6d919e0d8b9e7272841b20ab": "assets/e5761a38477e02c7569daaef89849d32d29b4bbc6d919e0d8b9e7272841b20ab.jpg",
+  "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3": "assets/4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3.jpg",
+  "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8": "assets/fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8.jpg",
+  "649393ed8c760604f8704f20eeb5b3dce0b746465289e6e72f3375c117af0658": "assets/649393ed8c760604f8704f20eeb5b3dce0b746465289e6e72f3375c117af0658.jpg",
+  "a12277ba58fcfc95abaecd10ce58f22054f3cc8c774cbb417a7cf9893a02b237": "assets/a12277ba58fcfc95abaecd10ce58f22054f3cc8c774cbb417a7cf9893a02b237.jpg",
+  "48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3": "assets/48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3.jpg",
+  "d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61": "assets/d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61.jpg",
+  "6ee6401d9ecf59a2ef9fdfab092e33826ac51da0d910176bcfa474d36126e2c2": "assets/6ee6401d9ecf59a2ef9fdfab092e33826ac51da0d910176bcfa474d36126e2c2.jpg",
+  "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5": "assets/df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5.jpg",
+  "ab4a05dfdb06d3e8651feb2afe0e52a83fb23b88232c53bca3e40db869cc498b": "assets/ab4a05dfdb06d3e8651feb2afe0e52a83fb23b88232c53bca3e40db869cc498b.jpg",
+  "4d61d35141575c153d0b007533049a3244036afdd64ac93840b876a375a0e3c2": "assets/4d61d35141575c153d0b007533049a3244036afdd64ac93840b876a375a0e3c2.jpg",
+  "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85": "assets/0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85.jpg",
+  "db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d": "assets/db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d.jpg",
+  "80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b": "assets/80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b.jpg",
+  "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1": "assets/dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1.jpg",
+  "e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18": "assets/e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18.jpg",
+  "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b": "assets/c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b.jpg",
+  "e8f680eb694629c1d2ebc684636ecdee8b740f451c5da99861bb043deb0da29a": "assets/e8f680eb694629c1d2ebc684636ecdee8b740f451c5da99861bb043deb0da29a.jpg",
+  "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d": "assets/1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d.jpg",
+  "a050a774e0f40310f5ac9f99df837a24812569911f5a4da70f9eb25b5bc3e7e9": "assets/a050a774e0f40310f5ac9f99df837a24812569911f5a4da70f9eb25b5bc3e7e9.jpg",
+  "7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4": "assets/7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4.jpg",
+  "1b45cfb3f84b498dfea4fba4f94ba2f80d05835c8a7d865bd233ce25cd5ca714": "assets/1b45cfb3f84b498dfea4fba4f94ba2f80d05835c8a7d865bd233ce25cd5ca714.jpg",
+  "30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48": "assets/30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48.jpg",
+  "ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce": "assets/ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce.jpg",
+  "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0": "assets/26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0.jpg",
+  "ddba5c9c3d4b94560eed165f1a815c01c2041c8f6690829791bfbb4a099693cc": "assets/ddba5c9c3d4b94560eed165f1a815c01c2041c8f6690829791bfbb4a099693cc.jpg",
+  "b07561d457f3e87a8e82bd40ae18e67679316f094fdceb4c1c9371e7ec925d1b": "assets/b07561d457f3e87a8e82bd40ae18e67679316f094fdceb4c1c9371e7ec925d1b.jpg",
+  "b3011108e0860d7812dda3ea1325c7e55e1a5d6b17a340b8b009ce5921df2ba1": "assets/b3011108e0860d7812dda3ea1325c7e55e1a5d6b17a340b8b009ce5921df2ba1.jpg",
+  "ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c": "assets/ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c.jpg",
+  "e423677746f1b05554ade1c06be42367f4da29070a89823a0797a515a1c5bfa0": "assets/e423677746f1b05554ade1c06be42367f4da29070a89823a0797a515a1c5bfa0.jpg",
+  "44a9683721be909fa151c0fd6e87a10a8dc6307af0265bdb06574d8fa9abcf58": "assets/44a9683721be909fa151c0fd6e87a10a8dc6307af0265bdb06574d8fa9abcf58.jpg",
+  "43a1be203ae68dc65ba08bccc2d635c0384ed011798b782319e8d9578a99704e": "assets/43a1be203ae68dc65ba08bccc2d635c0384ed011798b782319e8d9578a99704e.jpg",
+  "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674": "assets/ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674.jpg",
+  "64b5df60ca283521fd76d2ad750ccfdc4e81b0565559ef43499bcee99936f5d3": "assets/64b5df60ca283521fd76d2ad750ccfdc4e81b0565559ef43499bcee99936f5d3.jpg",
+  "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11": "assets/3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11.jpg",
+  "f7b136a5d43b0c515028dff66658e90e138ec2219ff9e558f720c94e7c2e89cd": "assets/f7b136a5d43b0c515028dff66658e90e138ec2219ff9e558f720c94e7c2e89cd.jpg",
+  "a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c": "assets/a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c.jpg",
+  "dbdfc46fd4362db2add3bbf2f22057c6a5f7f67d59235d762e1fbe8478f7bd09": "assets/dbdfc46fd4362db2add3bbf2f22057c6a5f7f67d59235d762e1fbe8478f7bd09.jpg",
+  "90d95e999fecb1a31103b5ab9be88e27785498ec1aac3b6f25eeb59cbd0acbc2": "assets/90d95e999fecb1a31103b5ab9be88e27785498ec1aac3b6f25eeb59cbd0acbc2.jpg",
+  "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54": "assets/d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54.jpg",
+  "3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a": "assets/3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a.jpg",
+  "574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f": "assets/574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f.jpg",
+  "990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243": "assets/990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243.jpg",
+  "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013": "assets/7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013.jpg",
+  "50ca9c5b96b2d85fef11356ba080231e057ed9847149112ce219cc38b63aca0f": "assets/50ca9c5b96b2d85fef11356ba080231e057ed9847149112ce219cc38b63aca0f.jpg",
+  "7e7132257178142082a6d6115d316fdbae36b111daca763f0b2521415cbcea65": "assets/7e7132257178142082a6d6115d316fdbae36b111daca763f0b2521415cbcea65.jpg"
+ }
+}

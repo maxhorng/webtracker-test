@@ -1,0 +1,1451 @@
+{
+ "snapshot": "task-bank-snapshot-v1",
+ "exportedAtUtc": "2026-12-23T06:17:07.899Z",
+ "from": "http://127.0.0.1:5288",
+ "version": "task-bank-v3",
+ "setKey": "papers-a-1223",
+ "setVersion": 1,
+ "title": "試做 A：VPC 只分左右＋反向眼跳（12/23）",
+ "status": "active",
+ "locked": false,
+ "publishedAtUtc": null,
+ "workflow": {
+  "schema": "task-set-workflow-v1",
+  "steps": [
+   {
+    "id": "st1",
+    "type": "calibration-9pt",
+    "label": "九點校準"
+   },
+   {
+    "id": "st2",
+    "type": "task",
+    "itemKey": "vpc-lr-blocked13",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "VPC 只分左右"
+   },
+   {
+    "id": "st3",
+    "type": "rest",
+    "durationSec": 10,
+    "beep": true,
+    "label": "休息"
+   },
+   {
+    "id": "st4",
+    "type": "task",
+    "itemKey": "antisaccade-pilot1",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "反向眼跳"
+   },
+   {
+    "id": "st5",
+    "type": "report",
+    "label": "結束測驗生成報告"
+   }
+  ]
+ },
+ "items": [
+  {
+   "itemKey": "vpc-lr-blocked13",
+   "version": 1,
+   "categoryKey": "memory",
+   "taskKind": "aoi-layout",
+   "title": "VPC 只分左右（集中式 13 題，MediaPipe 試驗）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "L",
+      "x": 0.1,
+      "y": 0.216,
+      "w": 0.32,
+      "h": 0.569
+     },
+     {
+      "id": "R",
+      "x": 0.58,
+      "y": 0.216,
+      "w": 0.32,
+      "h": 0.569
+     }
+    ],
+    "trials": [
+     {
+      "id": "f1",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c"
+         },
+         "R": {
+          "type": "image",
+          "asset": "ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f2",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a"
+         },
+         "R": {
+          "type": "image",
+          "asset": "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f3",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674"
+         },
+         "R": {
+          "type": "image",
+          "asset": "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f4",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013"
+         },
+         "R": {
+          "type": "image",
+          "asset": "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f5",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b"
+         },
+         "R": {
+          "type": "image",
+          "asset": "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f6",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d"
+         },
+         "R": {
+          "type": "image",
+          "asset": "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f7",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85"
+         },
+         "R": {
+          "type": "image",
+          "asset": "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f8",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54"
+         },
+         "R": {
+          "type": "image",
+          "asset": "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f9",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0"
+         },
+         "R": {
+          "type": "image",
+          "asset": "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f10",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead"
+         },
+         "R": {
+          "type": "image",
+          "asset": "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f11",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1"
+         },
+         "R": {
+          "type": "image",
+          "asset": "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f12",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b"
+         },
+         "R": {
+          "type": "image",
+          "asset": "80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "f13",
+      "segments": [
+       {
+        "id": "familiar",
+        "label": "熟悉期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8"
+         },
+         "R": {
+          "type": "image",
+          "asset": "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t13",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d",
+          "target": true
+         },
+         "R": {
+          "type": "image",
+          "asset": "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t12",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b"
+         },
+         "R": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t11",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18",
+          "target": true
+         },
+         "R": {
+          "type": "image",
+          "asset": "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t10",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead"
+         },
+         "R": {
+          "type": "image",
+          "asset": "7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t9",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0"
+         },
+         "R": {
+          "type": "image",
+          "asset": "ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t8",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54"
+         },
+         "R": {
+          "type": "image",
+          "asset": "d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t7",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48",
+          "target": true
+         },
+         "R": {
+          "type": "image",
+          "asset": "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t6",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4",
+          "target": true
+         },
+         "R": {
+          "type": "image",
+          "asset": "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t5",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b"
+         },
+         "R": {
+          "type": "image",
+          "asset": "3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t4",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f",
+          "target": true
+         },
+         "R": {
+          "type": "image",
+          "asset": "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t3",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c",
+          "target": true
+         },
+         "R": {
+          "type": "image",
+          "asset": "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t2",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a"
+         },
+         "R": {
+          "type": "image",
+          "asset": "48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t1",
+      "segments": [
+       {
+        "id": "fixation",
+        "label": "測驗前注視點",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "test",
+        "label": "測驗期",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "image",
+          "asset": "ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c"
+         },
+         "R": {
+          "type": "image",
+          "asset": "990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243",
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "generator": {
+     "rule": "vpc-pack-import-v1",
+     "tool": "task-bank-admin",
+     "importedAtUtc": "2026-12-15T21:19:07.862Z",
+     "list": "A",
+     "lists": [
+      "A",
+      "B"
+     ],
+     "layout": "vpc2-32",
+     "arrangement": "blocked",
+     "novelLeft": 6,
+     "novelRight": 7,
+     "pack": null,
+     "trialSources": [
+      "t1:1:P007:V032>V057:right",
+      "t2:2:P012:V033>V060:right",
+      "t3:3:P003:V039>V002:left",
+      "t4:4:P026:V034>V040:left",
+      "t5:5:P004:V012>V035:right",
+      "t6:6:P017:V044>V028:left",
+      "t7:7:P023:V029>V025:left",
+      "t8:8:P014:V036>V006:right",
+      "t9:9:P013:V001>V059:right",
+      "t10:10:P008:V053>V045:right",
+      "t11:11:P005:V050>V054:left",
+      "t12:12:P011:V019>V048:right",
+      "t14:14:P018:V058>V046:left"
+     ],
+     "blockSize": 13,
+     "blocks": 1,
+     "breakMs": 0,
+     "reference": "Bott et al. 2017 Front Neurosci 11:370 (familiarisations first, tests in reverse order)",
+     "derivedFrom": {
+      "itemKey": "vpc-testobjects",
+      "version": 1,
+      "formKey": "A",
+      "rule": "first 13 pairs in list order keeping novel side 7 right / 6 left; researcher test-length request 2026-12-16",
+      "pairIdsRenumbered": {
+       "f1/t1": "t1",
+       "f2/t2": "t2",
+       "f3/t3": "t3",
+       "f4/t4": "t4",
+       "f5/t5": "t5",
+       "f6/t6": "t6",
+       "f7/t7": "t7",
+       "f8/t8": "t8",
+       "f9/t9": "t9",
+       "f10/t10": "t10",
+       "f11/t11": "t11",
+       "f12/t12": "t12",
+       "f13/t13": "t14"
+      }
+     }
+    },
+    "background": "gray-128",
+    "driftCorrection": "trial-cross",
+    "memoryLinks": [
+     {
+      "study": "f13:familiar",
+      "test": "t13:test"
+     },
+     {
+      "study": "f12:familiar",
+      "test": "t12:test"
+     },
+     {
+      "study": "f11:familiar",
+      "test": "t11:test"
+     },
+     {
+      "study": "f10:familiar",
+      "test": "t10:test"
+     },
+     {
+      "study": "f9:familiar",
+      "test": "t9:test"
+     },
+     {
+      "study": "f8:familiar",
+      "test": "t8:test"
+     },
+     {
+      "study": "f7:familiar",
+      "test": "t7:test"
+     },
+     {
+      "study": "f6:familiar",
+      "test": "t6:test"
+     },
+     {
+      "study": "f5:familiar",
+      "test": "t5:test"
+     },
+     {
+      "study": "f4:familiar",
+      "test": "t4:test"
+     },
+     {
+      "study": "f3:familiar",
+      "test": "t3:test"
+     },
+     {
+      "study": "f2:familiar",
+      "test": "t2:test"
+     },
+     {
+      "study": "f1:familiar",
+      "test": "t1:test"
+     }
+    ],
+    "gazeSide": "mediapipe-lr-v1",
+    "checkPolicy": {
+     "rule": "item-check-policy-v1",
+     "beforeCheck": true,
+     "driftCheck": null
+    }
+   },
+   "createdAtUtc": "2026-12-23T06:17:07.4151714",
+   "forms": []
+  },
+  {
+   "itemKey": "antisaccade-pilot1",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "反向眼跳（試測）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "msg",
+      "x": 0.08,
+      "y": 0.02,
+      "w": 0.84,
+      "h": 0.18
+     },
+     {
+      "id": "L",
+      "x": 0.04,
+      "y": 0.28,
+      "w": 0.32,
+      "h": 0.44
+     },
+     {
+      "id": "R",
+      "x": 0.64,
+      "y": 0.28,
+      "w": 0.32,
+      "h": 0.44
+     }
+    ],
+    "trials": [
+     {
+      "id": "intro",
+      "segments": [
+       {
+        "id": "intro",
+        "label": "指導語",
+        "durationMs": 15000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請先看中間的十字。紅點出現時，不要看紅點，請馬上看「另一邊」。",
+          "fontSize": 44
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p1",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1500,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "go",
+      "segments": [
+       {
+        "id": "go",
+        "label": "練習結束提示",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "練習結束。接下來一樣：紅點出現，就看另一邊。",
+          "fontSize": 44
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1500,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a2",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1400,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a3",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1300,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a4",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a5",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1500,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a6",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a7",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1300,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a8",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a9",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1200,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a10",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1200,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a11",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a12",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1400,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "generator": {
+     "rule": "antisaccade-pilot-v1",
+     "tool": "task-bank-admin",
+     "createdAtUtc": "2026-12-15T22:40:56.728Z",
+     "seed": "anti1216",
+     "status": "pilot (researcher decision 2026-12-16: not for formal testing)",
+     "paradigm": "step: centre cross removed at dot onset (Kaufman et al. 2012, Brain Behav, doi:10.1002/brb3.28)",
+     "practice": 4,
+     "trials": 12,
+     "practiceSides": "RLRL",
+     "sides": "LRLRRRLRRLLL",
+     "fixMs": [
+      1000,
+      1500
+     ],
+     "stimMs": 1500,
+     "scoring": "per dot screen: firstShownAoi (first AOI entered among L/R, sample-based); correct = the side opposite the dot (firstOnTarget true); error rate = 1 - firstOnTarget rate; latency not scored"
+    },
+    "driftCorrection": "trial-cross"
+   },
+   "createdAtUtc": "2026-12-15T22:40:58.893359",
+   "forms": []
+  }
+ ],
+ "assets": {
+  "ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c": "assets/ba3de68abe1b4e36fa9fc9a38c933ebf099fc358190ec538adc72bb60271b44c.jpg",
+  "fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a": "assets/fc97645818794fe66cbf98ddca8d7978ef1af27b13ea87cde70accf813ed988a.jpg",
+  "ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674": "assets/ccf2a8ec97e2eea37b03826b42f788a70618dc5df3104fd9dee7877442262674.jpg",
+  "7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013": "assets/7da2bca66e8ab2b1f097a39a47233c6922c16f5f09866accf53e358261856013.jpg",
+  "c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b": "assets/c3f84651c38f60db78cb98e70f3934f326353364c0356f3203752e1c90549c8b.jpg",
+  "1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d": "assets/1a88fcb5b7d80819b2ce4f4fe975161b110aa98d787c2d74e4536e69fcfc204d.jpg",
+  "0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85": "assets/0dd37758f4a97e754a73f31f79732c15b7303bbf6a687756293335d5c246eb85.jpg",
+  "d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54": "assets/d5f0cc8441b6ec762f487322ee0afee61d6e220b3e8fcc495aaaafb9f2af8e54.jpg",
+  "26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0": "assets/26e14bb578ca9b3e52a8ca1e6de729e490c4765a1de40cf90b3f15d7b79be6f0.jpg",
+  "47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead": "assets/47ae0969880785b3ce61b7d87d99dba60e2d8fce616a76d1461f23eb802b2ead.jpg",
+  "dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1": "assets/dcd542303cb30cdfb5db5572473c95d6de3ad9e19d1706a1ac6135ff786045b1.jpg",
+  "80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b": "assets/80f7d163ff364022983d0236ee166b186433c9196b94557e8b39c41284f5400b.jpg",
+  "fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8": "assets/fd5038fd780a686b001f24d06bb2dadb697fb2331e97ccdb7253e79142fa47a8.jpg",
+  "db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d": "assets/db805efed351d70f11d479c716ae69adb1f9d2a546d66243ec7db453a69a520d.jpg",
+  "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11": "assets/3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11.jpg",
+  "e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18": "assets/e6cfcd16a34dc709ecb31f47fb8302065b5a1c6d1fa2bde5a3a7cd343861aa18.jpg",
+  "7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc": "assets/7d66673d7eeb0252b1cffb5e460cf0094f74b9741300a450a7e9b06444f62afc.jpg",
+  "ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce": "assets/ec388e4c0b9762ad332b5b97d1198e4c58334f788ce71c138afbd3ec0e87b4ce.jpg",
+  "d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61": "assets/d86bbea524853381248a1897a79f3c0ceddf7b95e84dd5c54e7443aca633bc61.jpg",
+  "30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48": "assets/30ca352c6a18fbf265564c17d0b3e612ebb18984ca1a58d0a1842fa66548fc48.jpg",
+  "7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4": "assets/7852bbb2de0156927dd77ccdce11cb92e48ea0bea2348e0cef10adc8ce2859b4.jpg",
+  "3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a": "assets/3f98116125515ea81772ee18fd43b7d5fb8faaf448677c0f4f96c75a85aa157a.jpg",
+  "574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f": "assets/574e99a680f54f7f656387d983adee427052b8d6c96fcffc79fc52b96d69ca4f.jpg",
+  "a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c": "assets/a5a0aa10a8e034385a2e611edd6b133fe9c85169be90a15c8e7750239ff6bb6c.jpg",
+  "48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3": "assets/48a2ae0b3a4e3b5f2dabe218e889a20314da6b54c54f1f8b4aea4f60b7b123e3.jpg",
+  "990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243": "assets/990964e051c9c1d0f5aa184442277bff03378fb522c61baedb6d9889afb11243.jpg"
+ }
+}

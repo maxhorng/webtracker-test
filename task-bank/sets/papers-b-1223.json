@@ -1,0 +1,1307 @@
+{
+ "snapshot": "task-bank-snapshot-v1",
+ "exportedAtUtc": "2026-12-23T06:17:08.015Z",
+ "from": "http://127.0.0.1:5288",
+ "version": "task-bank-v3",
+ "setKey": "papers-b-1223",
+ "setVersion": 1,
+ "title": "試做 B：Tisdale 題型＋閱讀（12/23）",
+ "status": "active",
+ "locked": false,
+ "publishedAtUtc": null,
+ "workflow": {
+  "schema": "task-set-workflow-v1",
+  "steps": [
+   {
+    "id": "st1",
+    "type": "calibration-9pt",
+    "label": "九點校準"
+   },
+   {
+    "id": "st2",
+    "type": "task",
+    "itemKey": "tisdale-image-explore",
+    "version": 5,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "圖片探索"
+   },
+   {
+    "id": "st3",
+    "type": "task",
+    "itemKey": "tisdale-target-saccade",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": false,
+    "label": "目標眼跳"
+   },
+   {
+    "id": "st4",
+    "type": "task",
+    "itemKey": "tisdale-extreme-saccade",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": false,
+    "label": "極端眼跳"
+   },
+   {
+    "id": "st5",
+    "type": "task",
+    "itemKey": "tisdale-pursuit",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": false,
+    "label": "平滑追視"
+   },
+   {
+    "id": "st6",
+    "type": "rest",
+    "durationSec": 10,
+    "beep": true,
+    "label": "休息"
+   },
+   {
+    "id": "st7",
+    "type": "task",
+    "itemKey": "reading-paragraph",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "閱讀"
+   },
+   {
+    "id": "st8",
+    "type": "task",
+    "itemKey": "tisdale-stroop",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": false,
+    "label": "Stroop"
+   },
+   {
+    "id": "st9",
+    "type": "report",
+    "label": "結束測驗生成報告"
+   }
+  ]
+ },
+ "items": [
+  {
+   "itemKey": "tisdale-image-explore",
+   "version": 5,
+   "categoryKey": "visual",
+   "taskKind": "aoi-layout",
+   "title": "圖片探索：指定找物與自由看圖（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "msg",
+      "x": 0.08,
+      "y": 0.02,
+      "w": 0.84,
+      "h": 0.11
+     },
+     {
+      "id": "A",
+      "x": 0.05,
+      "y": 0.21,
+      "w": 0.4,
+      "h": 0.29
+     },
+     {
+      "id": "B",
+      "x": 0.55,
+      "y": 0.21,
+      "w": 0.4,
+      "h": 0.29
+     },
+     {
+      "id": "C",
+      "x": 0.05,
+      "y": 0.59,
+      "w": 0.4,
+      "h": 0.29
+     },
+     {
+      "id": "D",
+      "x": 0.55,
+      "y": 0.59,
+      "w": 0.4,
+      "h": 0.29
+     }
+    ],
+    "trials": [
+     {
+      "id": "find1",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "找第 1 個：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請找到「茶壺」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "search",
+        "label": "找第 1 個：茶壺",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11",
+          "target": true
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc"
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "msg": {
+          "type": "text",
+          "text": "請找到「茶壺」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "find2",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "找第 2 個：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請找到「兔子」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "search",
+        "label": "找第 2 個：兔子",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc",
+          "target": true
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "msg": {
+          "type": "text",
+          "text": "請找到「兔子」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "find3",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "找第 3 個：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請找到「燈泡」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "search",
+        "label": "找第 3 個：燈泡",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc"
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3",
+          "target": true
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "msg": {
+          "type": "text",
+          "text": "請找到「燈泡」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "free",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "自由觀看：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請自由地看這張圖",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "view",
+        "label": "自由觀看",
+        "durationMs": 18000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc"
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "background": "gray-128",
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "image-exploration-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-23T00:43:03.562Z",
+     "seed": "explore",
+     "source": "Tisdale et al. 2025 p.2 item 6 (directed: 3 objects one at a time under a time limit; free: scan the image for a period); p.2 section 3: objects about 200 px apart",
+     "objects": [
+      {
+       "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11",
+       "label": "茶壺",
+       "aoi": "A"
+      },
+      {
+       "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc",
+       "label": "兔子",
+       "aoi": "D"
+      },
+      {
+       "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3",
+       "label": "燈泡",
+       "aoi": "C"
+      },
+      {
+       "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5",
+       "label": "泰迪熊",
+       "aoi": "B"
+      }
+     ],
+     "scene": "four library pictures in a 2 x 2 layout stand in for one scene picture (each object is its own AOI)",
+     "scoring": "none fixed: target share per search segment and dwell per object are reported by the AOI analysis"
+    }
+   },
+   "createdAtUtc": "2026-12-23T00:43:17.1081276",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-target-saccade",
+   "version": 2,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "目標眼跳：8 個目標依序出現（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "S1",
+      "x": 0.03,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S2",
+      "x": 0.27,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S3",
+      "x": 0.51,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S4",
+      "x": 0.75,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S5",
+      "x": 0.03,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S6",
+      "x": 0.27,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S7",
+      "x": 0.51,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S8",
+      "x": 0.75,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     }
+    ],
+    "trials": [
+     {
+      "id": "t1",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 1",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S5": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t2",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 2",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S4": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t3",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 3",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S6": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t4",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 4",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S7": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t5",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 5",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S1": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t6",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 6",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S8": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t7",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 7",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S2": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t8",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 8",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S3": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "generator": {
+     "rule": "target-saccade-generator-v2",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:08:58.951Z",
+     "layout": "grid",
+     "seed": "saccade8",
+     "order": [
+      "S5",
+      "S4",
+      "S6",
+      "S7",
+      "S1",
+      "S8",
+      "S2",
+      "S3"
+     ],
+     "look": "emoji",
+     "source": "Tisdale et al. 2025 p.2 item 4: find and hold gaze on objects that appear for 3 seconds, disappear and appear at predetermined positions in a set order; 8 in total. The paper does not give the positions, the objects or their size; p.2 System: most objects at least 200 px apart",
+     "scoring": "none fixed: target share and first AOI per target are reported; webcam sampling cannot measure saccade latency"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:09.7410885",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-extreme-saccade",
+   "version": 2,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "極端左右眼跳（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "L",
+      "x": 0.02,
+      "y": 0.3,
+      "w": 0.2,
+      "h": 0.4
+     },
+     {
+      "id": "M",
+      "x": 0.28,
+      "y": 0.3,
+      "w": 0.44,
+      "h": 0.4
+     },
+     {
+      "id": "R",
+      "x": 0.78,
+      "y": 0.3,
+      "w": 0.2,
+      "h": 0.4
+     }
+    ],
+    "trials": [
+     {
+      "id": "extreme",
+      "segments": [
+       {
+        "id": "pL",
+        "label": "提示：往左",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "M": {
+          "type": "text",
+          "text": "頭不要動，眼睛盡量往最左邊看",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "left",
+        "label": "往最左邊看",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       },
+       {
+        "id": "pR",
+        "label": "提示：往右",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "M": {
+          "type": "text",
+          "text": "頭不要動，眼睛盡量往最右邊看",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "right",
+        "label": "往最右邊看",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       },
+       {
+        "id": "pQ",
+        "label": "提示：快速來回",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "M": {
+          "type": "text",
+          "text": "頭不要動，眼睛快速左右來回看，越快越好",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "rapid",
+        "label": "快速左右來回",
+        "durationMs": 10000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "hotspot",
+          "target": true
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "extreme-saccade-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:09:01.159Z",
+     "source": "Tisdale et al. 2025 p.2 item 2: exaggerated looks far left and right, then back and forth as quickly as possible, head still, no stimulus on screen",
+     "timing": {
+      "leftMs": 5000,
+      "rightMs": 5000,
+      "rapidMs": 10000
+     },
+     "prompts": "a short text prompt in the centre before each phase (the paper used spoken prompts); the look phases show nothing; the edge regions are invisible hotspots",
+     "scoring": "none fixed: dwell on the left / right edge regions is reported; webcam sampling cannot measure saccade speed"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:13.4469559",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-pursuit",
+   "version": 1,
+   "categoryKey": "attention",
+   "taskKind": "aoi-layout",
+   "title": "平滑追視：水平線與圓形（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "L",
+      "x": 0.04,
+      "y": 0.37,
+      "w": 0.22,
+      "h": 0.26
+     },
+     {
+      "id": "R",
+      "x": 0.74,
+      "y": 0.37,
+      "w": 0.22,
+      "h": 0.26
+     },
+     {
+      "id": "T",
+      "x": 0.39,
+      "y": 0.1,
+      "w": 0.22,
+      "h": 0.26
+     },
+     {
+      "id": "B",
+      "x": 0.39,
+      "y": 0.62,
+      "w": 0.22,
+      "h": 0.26
+     }
+    ],
+    "trials": [
+     {
+      "id": "horizontal",
+      "segments": [
+       {
+        "id": "move",
+        "label": "水平線追視",
+        "durationMs": 36000,
+        "cross": false,
+        "contents": {},
+        "motion": {
+         "path": "horizontal",
+         "cycles": 3,
+         "cycleMs": 12000,
+         "dotPx": 32,
+         "extent": 0.35
+        }
+       }
+      ]
+     },
+     {
+      "id": "circle",
+      "segments": [
+       {
+        "id": "move",
+        "label": "圓形追視",
+        "durationMs": 36000,
+        "cross": false,
+        "contents": {},
+        "motion": {
+         "path": "circle",
+         "cycles": 3,
+         "cycleMs": 12000,
+         "dotPx": 32,
+         "extent": 0.3
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "pursuit-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:09:24.244Z",
+     "paths": [
+      "horizontal",
+      "circle"
+     ],
+     "motion": "aoi-motion-v1 (dot path, painted positions recorded per display update)",
+     "source": "Tisdale et al. 2025 p.2 item 3 (horizontal: centre-left-right-centre, circle: clockwise from 12 o’clock, 3 cycles each); timings and sizes are editor defaults",
+     "scoring": "none yet: raw gaze and the recorded dot positions are kept; WebGazer pursuit velocity is not reliable (Semmelmann & Weigelt 2018 p.11)"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:26.2638145",
+   "forms": []
+  },
+  {
+   "itemKey": "reading-paragraph",
+   "version": 2,
+   "categoryKey": "reading",
+   "taskKind": "aoi-layout",
+   "title": "閱讀：找答案所在段落（Valliappan 2020）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "P1",
+      "x": 0.05,
+      "y": 0.04,
+      "w": 0.9,
+      "h": 0.24
+     },
+     {
+      "id": "P2",
+      "x": 0.05,
+      "y": 0.34,
+      "w": 0.9,
+      "h": 0.24
+     },
+     {
+      "id": "P3",
+      "x": 0.05,
+      "y": 0.64,
+      "w": 0.9,
+      "h": 0.24
+     }
+    ],
+    "trials": [
+     {
+      "id": "reading",
+      "segments": [
+       {
+        "id": "question",
+        "label": "先看題目",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "text",
+          "text": "題目：王阿姨最後把雨傘放在哪裡？",
+          "fontSize": 32
+         }
+        }
+       },
+       {
+        "id": "read",
+        "label": "閱讀文章",
+        "durationMs": 30000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "text",
+          "text": "星期六早上，王阿姨帶著雨傘出門，先到市場買了青菜和豆腐。",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P2": {
+          "type": "text",
+          "text": "回家的路上下起大雨，她在公車站遇到鄰居，兩人一起撐傘走回社區。",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P3": {
+          "type": "text",
+          "text": "到家後，她把濕的雨傘放在陽台晾乾，再把青菜放進冰箱。",
+          "fontSize": 32,
+          "align": "left",
+          "target": true
+         }
+        }
+       },
+       {
+        "id": "options",
+        "label": "選項",
+        "durationMs": 8000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "text",
+          "text": "A. 公車站",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P2": {
+          "type": "text",
+          "text": "B. 陽台",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P3": {
+          "type": "text",
+          "text": "C. 冰箱",
+          "fontSize": 32,
+          "align": "left"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "reading-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:09:20.412Z",
+     "order": "question-first",
+     "relevantParagraph": 3,
+     "source": "Valliappan et al. 2020 Study 4 (passages with a factual question; percentage of fixation time on the relevant excerpt when answered correctly vs not); that study tested reading comprehension difficulty, not MCI",
+     "scoring": "target share in the reading segment = time on the paragraph holding the answer (AOI analysis); AOIs are whole paragraphs, not words; no answer is recorded (the page has no response input)"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:22.4369618",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-stroop",
+   "version": 2,
+   "categoryKey": "attention",
+   "taskKind": "aoi-layout",
+   "title": "Stroop：一致與不一致（Tisdale 2025，錄音）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "A",
+      "x": 0.03,
+      "y": 0.02,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "B",
+      "x": 0.365,
+      "y": 0.02,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "C",
+      "x": 0.7,
+      "y": 0.02,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "D",
+      "x": 0.03,
+      "y": 0.33,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "E",
+      "x": 0.365,
+      "y": 0.33,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "F",
+      "x": 0.7,
+      "y": 0.33,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "G",
+      "x": 0.03,
+      "y": 0.64,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "H",
+      "x": 0.365,
+      "y": 0.64,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "I",
+      "x": 0.7,
+      "y": 0.64,
+      "w": 0.27,
+      "h": 0.225
+     }
+    ],
+    "trials": [
+     {
+      "id": "congruent",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "第 1 部分提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "E": {
+          "type": "text",
+          "text": "請由左到右、由上到下，依序唸出每個字",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "list",
+        "label": "一致（字與顏色相同）",
+        "durationMs": 20000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "B": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "C": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "D": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         },
+         "E": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "F": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "G": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         },
+         "H": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "I": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "incongruent",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "第 2 部分提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "E": {
+          "type": "text",
+          "text": "請由左到右、由上到下，依序唸出每個字",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "list",
+        "label": "不一致（字與顏色不同）",
+        "durationMs": 20000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "B": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "C": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         },
+         "D": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "E": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "F": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "G": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "H": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "I": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#1645be"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "introCard": [
+     "接著要大聲唸出畫面上的字，這一題會錄音。",
+     "請由左到右、由上到下，依序唸出每個字。",
+     "每部分開始前，先看中間的十字。"
+    ],
+    "recordAudio": true,
+    "generator": {
+     "rule": "stroop-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:08:45.637Z",
+     "seed": "stroop",
+     "source": "Tisdale et al. 2025 p.2 item 5: congruent and incongruent variants, read a list of colours within a time limit",
+     "words": [
+      "紅色=#bc2424",
+      "藍色=#1645be",
+      "綠色=#285b45",
+      "黃色=#9b7100"
+     ],
+     "cells": [
+      "藍色",
+      "藍色",
+      "綠色",
+      "紅色",
+      "黃色",
+      "綠色",
+      "紅色",
+      "黃色",
+      "紅色"
+     ],
+     "incongruentColors": [
+      "#285b45",
+      "#9b7100",
+      "#bc2424",
+      "#9b7100",
+      "#285b45",
+      "#9b7100",
+      "#1645be",
+      "#1645be",
+      "#1645be"
+     ],
+     "order": [
+      "congruent",
+      "incongruent"
+     ],
+     "layout": "3 x 3 words (one word per AOI; the AOI limit is 9, the old Tisdale page used 12 words in 4 columns)",
+     "scoring": "none fixed: dwell per word AOI is reported by the AOI analysis; no spoken answer or reading time is recorded"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:08:52.6697991",
+   "forms": []
+  }
+ ],
+ "assets": {
+  "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11": "assets/3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11.jpg",
+  "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc": "assets/0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc.jpg",
+  "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3": "assets/4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3.jpg",
+  "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5": "assets/df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5.jpg"
+ }
+}
