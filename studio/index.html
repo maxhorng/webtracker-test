@@ -819,6 +819,7 @@ function inspectorHtml() {
       ${d.locked ? '' : '<div class="actions" style="margin-top:10px"><button class="btn small" id="iPick">從題目清單更換…</button></div>'}
       ${cur?.parameters?.checkPolicy?.beforeCheck ? '<p class="check" style="color:#1d7a43">✓ 這個題目的補正設定是「每次先補正」，開始前一定會先做眼動補正測驗（不用勾）。</p>' : `<label class="check"><input id="iBefore" type="checkbox" ${s.beforeCheck ? 'checked' : ''} ${dis}> 這個題目開始前先做「眼動補正測驗」（前一步已經是眼動補正測驗就不用勾）</label>`}
       ${cur?.parameters?.checkPolicy?.driftCheck || cur?.parameters?.checkPolicy?.headRecal ? `<p class="hint">補正設定：${esc(checkPolicyText({ ...cur.parameters.checkPolicy, beforeCheck: false }))}。</p>` : ''}
+      ${cur?.parameters?.gazeSide || cur?.forms?.some(x => x.parameters?.gazeSide) ? '<p class="hint">試驗功能：這題用 MediaPipe 只分左右（仍需九點校準，追蹤來源要選「WebGazer ＋ GeoGaze」）。</p>' : ''}
       ${cur?.forms?.length ? '<p class="hint">A／B 版：同一批配對，B 版把熟悉圖和新圖對調。一份題本只會跑選定的那一版。</p>' : ''}${ops}</div>`
   }
   if (s.type === 'rest') return `<div class="inspector"><h3>第 ${idx + 1} 步：休息</h3><div class="row">
@@ -1976,7 +1977,10 @@ function vpcTiming(o, n) {
     : n * (o.preFixationMs + o.familiarMs + o.delayMs + o.fixationMs + o.testMs)
   return { totalSec: Math.round(total / 1000), minDelaySec: Math.min(...d) / 1000, maxDelaySec: Math.max(...d) / 1000, blocks: blocks?.map(b => b.length) ?? null }
 }
-const VX_FORM = { layout: 'vpc2-32', preSec: 1, famSec: 5, delaySec: 0, fixSec: 1, testSec: 5, arrange: 'per-trial', blockSize: 0, breakSec: 0, gray: true, afterCheck: false, drift: true, bOrder: 'same', card: '' }
+const VX_FORM = { layout: 'vpc2-32', preSec: 1, famSec: 5, delaySec: 0, fixSec: 1, testSec: 5, arrange: 'per-trial', blockSize: 0, breakSec: 0, gray: true, afterCheck: false, drift: true, bOrder: 'same', card: '', side: false }
+/** Trial feature (2026-12-23): score by side from MediaPipe (aoiTask gazeSide). Added after building, so the builders stay the same as the old editor's. */
+const GAZE_SIDE = 'mediapipe-lr-v1'
+const withGazeSide = (P, on) => on ? { ...P, gazeSide: GAZE_SIDE } : P
 let vx = null
 function vxNew() {
   return { poolKey: null, mode: 'pair', pairs: [], pairing: null, seed: '1', edited: false, actions: [], form: { ...VX_FORM },
@@ -2015,7 +2019,7 @@ function vxPlan() {
     else { const used = new Set(vx.pairs.flatMap(p => [p.a, p.b]))
       params = buildVpcPoolParams(vx.pairs, opt, { pool: poolMeta, pairing: { mode: vx.pairing ?? 'manual', seed: vx.pairing === 'random' ? vx.seed : null, editedAfter: vx.edited, actions: vx.actions }, unused: vxAssets().filter(sh => !used.has(sh)) })
       for (const k of Object.keys(params)) params[k].generator.tool = 'task-studio' }
-    for (const k of Object.keys(params)) params[k] = paramsWithPolicy(params[k], cp.policy)
+    for (const k of Object.keys(params)) params[k] = paramsWithPolicy(withGazeSide(params[k], vx.form.side), cp.policy)
   }
   return { o, n, bad, warn, check, packCheck: pc, lists, params, policy: cp.policy, timing: vpcTiming(o, n) }
 }
@@ -2187,6 +2191,8 @@ function viewVpcEditor() {
       <label class="check"><input id="vxGray" type="checkbox" ${f.gray ? 'checked' : ''}> 題目畫面用灰底（RGB 128）</label>
       <label class="check"><input id="vxAfter" type="checkbox" ${f.afterCheck ? 'checked' : ''}> 大題做完後再看一次檢查點</label>
       <label class="check"><input id="vxDrift" type="checkbox" ${f.drift ? 'checked' : ''}> 分析時用每題前面的十字做 X、Y 漂移補正（不影響受試者看到的畫面）</label>
+      <label class="check"><input id="vxSide" type="checkbox" ${f.side ? 'checked' : ''}> 只分左右：直接用 MediaPipe 判斷看左圖或右圖 <span class="pill">試驗功能</span></label>
+      ${f.side ? '<p class="hint">用虹膜位置和頭部角度算出「左／右／中間」，不看螢幕座標，所以沒有注視軌跡，也不知道看圖片的哪裡。這一版仍會做九點校準並同時記錄 WebGazer，測完可在「離線路徑分析」頁比較兩種結果。準確度還沒有在圖片、眼鏡或高齡者身上驗證。測驗時追蹤來源要選「WebGazer ＋ GeoGaze」。</p>' : ''}
       ${t ? `<p class="hint">${t.blocks ? `${t.blocks.length} 個區塊（每區塊 ${t.blocks.join('／')} 題），` : ''}共 ${plan.n} 題，全部約 ${t.totalSec} 秒；預計熟悉到測驗間隔 ${t.minDelaySec.toFixed(1)}–${t.maxDelaySec.toFixed(1)} 秒（實際間隔由測驗紀錄算出）。</p>` : ''}</div>
     <div class="card" data-tour="vx-card"><h2><span class="vx-n">4</span>大題前說明卡<span class="hint" style="font-weight:400;margin-left:6px">選填</span></h2>
       <label class="vx-card-field"><span>每行一句，最多 6 行；空白＝預設文字。可寫 {題數} {練習題數} {正式題數} {秒數}，測驗頁會換成實際數字</span><textarea id="vxCard" rows="6" placeholder="預設：接著共 {題數} 題。每題先看中間的十字，之後畫面上的區域會出現圖片或文字，自然地看就好，不用回答。">${esc(f.card)}</textarea></label>
@@ -2213,7 +2219,7 @@ function bindVpcEditor(plan) {
   const v = $('vxRoot'), f = vx.form
   $('vxTour')?.addEventListener('click', () => startTour(VX_TOUR, 'vpc'))
   const field = (id, k, obj = f) => $(id)?.addEventListener('change', e => { obj[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; vx.saved = null; vxRerender() })
-  for (const [id, k] of [['vxPre', 'preSec'], ['vxFam', 'famSec'], ['vxDelay', 'delaySec'], ['vxFix', 'fixSec'], ['vxTest', 'testSec'], ['vxBlock', 'blockSize'], ['vxBreak', 'breakSec'], ['vxLayout', 'layout'], ['vxGray', 'gray'], ['vxAfter', 'afterCheck'], ['vxDrift', 'drift'], ['vxCard', 'card'], ['vxBOrder', 'bOrder']]) field(id, k)
+  for (const [id, k] of [['vxPre', 'preSec'], ['vxFam', 'famSec'], ['vxDelay', 'delaySec'], ['vxFix', 'fixSec'], ['vxTest', 'testSec'], ['vxBlock', 'blockSize'], ['vxBreak', 'breakSec'], ['vxLayout', 'layout'], ['vxGray', 'gray'], ['vxAfter', 'afterCheck'], ['vxDrift', 'drift'], ['vxSide', 'side'], ['vxCard', 'card'], ['vxBOrder', 'bOrder']]) field(id, k)
   for (const [id, k] of [['vxCpBefore', 'beforeCheck'], ['vxCpDrift', 'driftOn'], ['vxCpPct', 'thresholdPct'], ['vxCpRun', 'consecutive'], ['vxCpMax', 'maxPerBlock'], ['vxCpHead', 'headOn'], ...HEAD_FIELDS.map(k => [`vxCpH_${k}`, k])]) field(id, k, vx.cp)
   $('vxCpHActR')?.addEventListener('change', () => { vx.cp.headAction = 'recalibrate-9pt'; vx.saved = null; vxRerender() })
   $('vxCpHActC')?.addEventListener('change', () => { vx.cp.headAction = 'correction-check'; vx.saved = null; vxRerender() })
