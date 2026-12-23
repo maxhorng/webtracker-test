@@ -2192,7 +2192,7 @@ function viewVpcEditor() {
       <label class="check"><input id="vxAfter" type="checkbox" ${f.afterCheck ? 'checked' : ''}> 大題做完後再看一次檢查點</label>
       <label class="check"><input id="vxDrift" type="checkbox" ${f.drift ? 'checked' : ''}> 分析時用每題前面的十字做 X、Y 漂移補正（不影響受試者看到的畫面）</label>
       <label class="check"><input id="vxSide" type="checkbox" ${f.side ? 'checked' : ''}> 只分左右：直接用 MediaPipe 判斷看左圖或右圖 <span class="pill">試驗功能</span></label>
-      ${f.side ? '<p class="hint">用虹膜位置和頭部角度算出「左／右／中間」，不看螢幕座標，所以沒有注視軌跡，也不知道看圖片的哪裡。這一版仍會做九點校準並同時記錄 WebGazer，測完可在「離線路徑分析」頁比較兩種結果。準確度還沒有在圖片、眼鏡或高齡者身上驗證。測驗時追蹤來源要選「WebGazer ＋ GeoGaze」。</p>' : ''}
+      ${f.side ? '<p class="hint">用虹膜位置和頭部角度算出「左／右／中間」，不看螢幕座標，所以沒有注視軌跡，也不知道看圖片的哪裡。這一版仍會做九點校準並同時記錄 WebGazer，測完可在「離線路徑分析」頁比較兩種結果。準確度還沒有在圖片、眼鏡或高齡者身上驗證。測驗時追蹤來源要選「WebGazer ＋ GeoGaze」。建議同時勾第 5 步的「每次測驗前先做眼動補正測驗」：那 3 個綠點（左、右、中間，共約 6 秒）會用來算這位受試者的左右正確率，不用另外加測驗。</p>' : ''}
       ${t ? `<p class="hint">${t.blocks ? `${t.blocks.length} 個區塊（每區塊 ${t.blocks.join('／')} 題），` : ''}共 ${plan.n} 題，全部約 ${t.totalSec} 秒；預計熟悉到測驗間隔 ${t.minDelaySec.toFixed(1)}–${t.maxDelaySec.toFixed(1)} 秒（實際間隔由測驗紀錄算出）。</p>` : ''}</div>
     <div class="card" data-tour="vx-card"><h2><span class="vx-n">4</span>大題前說明卡<span class="hint" style="font-weight:400;margin-left:6px">選填</span></h2>
       <label class="vx-card-field"><span>每行一句，最多 6 行；空白＝預設文字。可寫 {題數} {練習題數} {正式題數} {秒數}，測驗頁會換成實際數字</span><textarea id="vxCard" rows="6" placeholder="預設：接著共 {題數} 題。每題先看中間的十字，之後畫面上的區域會出現圖片或文字，自然地看就好，不用回答。">${esc(f.card)}</textarea></label>
