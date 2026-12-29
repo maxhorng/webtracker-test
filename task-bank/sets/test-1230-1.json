@@ -1,10 +1,10 @@
 {
  "snapshot": "task-bank-snapshot-v1",
- "exportedAtUtc": "2026-12-29T21:53:21.271Z",
+ "exportedAtUtc": "2026-12-29T23:36:51.444Z",
  "from": "http://127.0.0.1:5288",
  "version": "task-bank-v3",
  "setKey": "test-1230-1",
- "setVersion": 1,
+ "setVersion": 2,
  "title": "實測 1：眼跳與追視（12/30）",
  "status": "active",
  "locked": false,
@@ -26,7 +26,7 @@
     "id": "st3",
     "type": "task",
     "itemKey": "accuracy-dots-a",
-    "version": 1,
+    "version": 2,
     "formKey": null,
     "beforeCheck": true,
     "label": "看圓點（開始）"
@@ -35,7 +35,7 @@
     "id": "st4",
     "type": "task",
     "itemKey": "tisdale-target-saccade",
-    "version": 2,
+    "version": 3,
     "formKey": null,
     "beforeCheck": true,
     "label": "目標眼跳"
@@ -78,7 +78,7 @@
     "id": "st9",
     "type": "task",
     "itemKey": "accuracy-dots-b",
-    "version": 1,
+    "version": 2,
     "formKey": null,
     "beforeCheck": true,
     "label": "看圓點（結束）"
@@ -93,7 +93,7 @@
  "items": [
   {
    "itemKey": "accuracy-dots-a",
-   "version": 1,
+   "version": 2,
    "categoryKey": "saccade",
    "taskKind": "aoi-layout",
    "title": "看圓點 A（準確度）",
@@ -377,13 +377,13 @@
     ],
     "shuffleTrials": true,
     "shuffleContents": false,
-    "preFixationMs": 0,
+    "preFixationMs": 1000,
     "showFrames": false,
     "minSamples": 5,
     "afterCheck": false,
     "introCard": [
-     "畫面上會出現紅色圓點，一次一個，共 12 次。",
-     "請一直看著圓點的中心，直到它消失。"
+     "每一次先看中間的十字，十字消失後會出現一個紅色圓點，共 12 次。",
+     "請看著圓點的中心，直到它消失。"
     ],
     "generator": {
      "rule": "accuracy-dots-v1",
@@ -391,15 +391,16 @@
      "createdAtUtc": "2026-12-29T21:53:20.821Z",
      "layout": "6 of the 12 cell centres of a 4 x 3 grid (half A, checkerboard), each dot twice, seeded random order, 2 s each",
      "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
-     "purpose": "measurement quality, not an MCI measure"
+     "purpose": "measurement quality, not an MCI measure",
+     "revision": "researcher request 2026-12-30: 1000 ms centre cross before every dot (v1: 0, seen as a 40 ms flash)"
     }
    },
-   "createdAtUtc": "2026-12-29T21:53:20.898063",
+   "createdAtUtc": "2026-12-29T23:36:50.7699883",
    "forms": []
   },
   {
    "itemKey": "tisdale-target-saccade",
-   "version": 2,
+   "version": 3,
    "categoryKey": "saccade",
    "taskKind": "aoi-layout",
    "title": "目標眼跳：8 個目標依序出現（Tisdale 2025）",
@@ -621,7 +622,7 @@
     ],
     "shuffleTrials": false,
     "shuffleContents": false,
-    "preFixationMs": 0,
+    "preFixationMs": 1000,
     "showFrames": false,
     "minSamples": 5,
     "afterCheck": true,
@@ -643,10 +644,11 @@
      ],
      "look": "emoji",
      "source": "Tisdale et al. 2025 p.2 item 4: find and hold gaze on objects that appear for 3 seconds, disappear and appear at predetermined positions in a set order; 8 in total. The paper does not give the positions, the objects or their size; p.2 System: most objects at least 200 px apart",
-     "scoring": "none fixed: target share and first AOI per target are reported; webcam sampling cannot measure saccade latency"
+     "scoring": "none fixed: target share and first AOI per target are reported; webcam sampling cannot measure saccade latency",
+     "revision": "researcher request 2026-12-30: 1000 ms centre cross before every target (v2: 0, seen as a 40 ms flash). The paper (p.2 item 4) mentions no cross; every saccade now starts at the centre"
     }
    },
-   "createdAtUtc": "2026-12-22T23:09:09.7410885",
+   "createdAtUtc": "2026-12-29T23:36:50.987502",
    "forms": []
   },
   {
@@ -1461,7 +1463,7 @@
   },
   {
    "itemKey": "accuracy-dots-b",
-   "version": 1,
+   "version": 2,
    "categoryKey": "saccade",
    "taskKind": "aoi-layout",
    "title": "看圓點 B（準確度）",
@@ -1745,13 +1747,13 @@
     ],
     "shuffleTrials": true,
     "shuffleContents": false,
-    "preFixationMs": 0,
+    "preFixationMs": 1000,
     "showFrames": false,
     "minSamples": 5,
     "afterCheck": false,
     "introCard": [
-     "畫面上會出現紅色圓點，一次一個，共 12 次。",
-     "請一直看著圓點的中心，直到它消失。"
+     "每一次先看中間的十字，十字消失後會出現一個紅色圓點，共 12 次。",
+     "請看著圓點的中心，直到它消失。"
     ],
     "generator": {
      "rule": "accuracy-dots-v1",
@@ -1759,10 +1761,11 @@
      "createdAtUtc": "2026-12-29T21:53:20.821Z",
      "layout": "6 of the 12 cell centres of a 4 x 3 grid (half B, checkerboard), each dot twice, seeded random order, 2 s each",
      "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
-     "purpose": "measurement quality, not an MCI measure"
+     "purpose": "measurement quality, not an MCI measure",
+     "revision": "researcher request 2026-12-30: 1000 ms centre cross before every dot (v1: 0, seen as a 40 ms flash)"
     }
    },
-   "createdAtUtc": "2026-12-29T21:53:20.9889386",
+   "createdAtUtc": "2026-12-29T23:36:50.9679442",
    "forms": []
   }
  ],
