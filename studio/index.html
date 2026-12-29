@@ -505,7 +505,7 @@ function viewSets() {
 
 // Item types: the old editor (unchanged) still builds the items; this page explains each type and opens the right step there.
 const GEN_NAME = { stroop: 'Stroop（一致、不一致）', explore: '圖片探索（指定找物、自由看圖）', extreme: '極端左右眼跳', saccade: '目標眼跳（目標依序出現）', vismet: 'VisMET 場景改變記憶', reading: '閱讀（找答案所在段落）' }
-const GEN_DESC = { stroop: '3×3 顏色詞，一致與不一致各限時唸讀（Tisdale 2025 p.2）。', explore: '4 個物件的畫面：依提示找 3 個物件並看著，再自由看圖（Tisdale 2025 p.2）。', extreme: '頭不動，往最左、最右看，再快速左右來回；看的時候畫面沒有東西（Tisdale 2025 p.2）。',
+const GEN_DESC = { stroop: '3×3 顏色詞，一致時唸字、不一致時說出字的顏色，各限時（參考 Tisdale 2025 p.2）。', explore: '4 個物件的畫面：依提示找 3 個物件並看著，再自由看圖（Tisdale 2025 p.2）。', extreme: '頭不動，往最左、最右看，再快速左右來回；看的時候畫面沒有東西（Tisdale 2025 p.2）。',
   saccade: '目標出現幾秒、消失後換位置出現。可用論文式 8 格，或自己擺位置、排順序（Tisdale 2025 p.2）。', vismet: '場景看 5 秒，約 1 分鐘後再看，多了或少了一個物件；只要欣賞圖片（Haque 2021 p.3）。', reading: '文章＋事實題，記錄看在答案段落的時間（Valliappan 2020；該研究不是 MCI）。' }
 const GEN_STEPS_COMMON = ['寫大題前說明卡、補正設定（選填）', '建立題目']
 const GEN_STEPS = { stroop: ['設定顏色詞與顏色、每部分限時與順序', ...GEN_STEPS_COMMON], explore: ['從圖片庫選 4 張圖並填名稱', '設定限時與提示', ...GEN_STEPS_COMMON], extreme: ['設定往左、往右、快速來回的秒數與提示', ...GEN_STEPS_COMMON],
@@ -561,10 +561,10 @@ const TYPE_INFO = {
   },
   'gen-stroop': {
     frames: [fr('<span class="fr-grid"><b style="color:#e53935">紅</b> <b style="color:#1e88e5">藍</b> <b style="color:#43a047">綠</b></span>', '一致：字義＝顏色'), fr('<span class="fr-grid"><b style="color:#1e88e5">紅</b> <b style="color:#43a047">藍</b> <b style="color:#e53935">綠</b></span>', '不一致：字義≠顏色')],
-    task: '畫面上有 9 個顏色詞。第一部分照字唸；第二部分字和顏色不一樣，要唸出「字的顏色」，不是唸那個字。兩部分都有時間限制，並且會錄音。',
+    task: '畫面上有 9 個顏色詞。第一部分照字唸；第二部分字和顏色不一樣，要說出「字的顏色」，不是唸那個字。兩部分都有時間限制，並且會錄音。',
     aim: '字和顏色不一樣時，要忍住不照字唸。這題看的是專心和抗干擾的能力。',
     sources: [
-      ['Tisdale 等人，2025', '我們參考這篇的做法。他們用一般電腦鏡頭讓人做 11 項眼動作業，合起來分辨輕度認知障礙（MCI）和健康的人，平均答對率 94%。但這只算有做完的 35 人，其中 MCI 只有 8 人，而且全部猜「健康」也能答對 77%。', '第 2、4 頁'],
+      ['Tisdale 等人，2025', '我們參考這篇的做法。論文沒有寫清楚第二部分要唸字還是說顏色，「說顏色」是我們自己決定的。他們用一般電腦鏡頭讓人做 11 項眼動作業，合起來分辨輕度認知障礙（MCI）和健康的人，平均答對率 94%。但這只算有做完的 35 人，其中 MCI 只有 8 人，而且全部猜「健康」也能答對 77%。', '第 2、4 頁'],
     ],
     status: '94% 是 11 項作業合起來的結果，不知道這一題單獨有多少幫助。在我們引用的文獻中，還沒有「用眼動版的這題分辨 MCI」的證據。',
   },
@@ -2875,17 +2875,20 @@ function buildStroopParams(f, ctx) {
   const bad = genCommonBad(f), { words, bad: wb } = parseColourWords(f.words); bad.push(...wb)
   const sec = gNum(bad, f.conditionSec, 3, 60, '每部分秒數'), psec = gNum(bad, f.promptSec, 0, 10, '提示秒數'), font = gNum(bad, f.fontPx, 24, 120, '字級', true)
   if (!['congruent-first', 'incongruent-first'].includes(f.order)) bad.push('順序')
-  if (Number(f.promptSec) > 0 && !String(f.prompt ?? '').trim()) bad.push('請填提示文字')
+  if (Number(f.promptSec) > 0 && !String(f.prompt ?? '').trim()) bad.push('請填一致部分的提示文字')
+  if (Number(f.promptSec) > 0 && !String(f.promptColor ?? '').trim()) bad.push('請填不一致部分的提示文字')
   if (bad.length) return { ok: false, bad }
+  const warn = f.order === 'incongruent-first' && /第[一二12]部分/.test(edCardLines(f.card).join('')) ? ['順序已改成先不一致，請確認說明卡上「第一／第二部分」的說法也跟著改。'] : []
   const rnd = genRng(f.seed || 'stroop'), cells = genShuffle(Array.from({ length: 9 }, (_, i) => words[i % words.length]), rnd)
   const incongruent = cells.map(c => { const others = words.filter(w => w.color !== c.color); return others[Math.floor(rnd() * others.length)].color })
   const screen = kind => Object.fromEntries(STROOP_GRID.map((a, i) => [a.id, gTxt(cells[i].word, font, { color: kind === 'congruent' ? cells[i].color : incongruent[i] })]))
   const part = (kind, n) => ({ id: kind === 'congruent' ? 'congruent' : 'incongruent', segments: [
-    ...(psec > 0 ? [gSeg('prompt', `第 ${n} 部分提示`, psec, { E: gTxt(f.prompt, Math.min(font, 44)) })] : []),
+    ...(psec > 0 ? [gSeg('prompt', `第 ${n} 部分提示`, psec, { E: gTxt(kind === 'congruent' ? f.prompt : f.promptColor, Math.min(font, 44)) })] : []),
     gSeg('list', kind === 'congruent' ? '一致（字與顏色相同）' : '不一致（字與顏色不同）', sec, screen(kind))] })
   const kinds = f.order === 'incongruent-first' ? ['incongruent', 'congruent'] : ['congruent', 'incongruent']
-  return { ok: true, warn: [], params: genBase(f, STROOP_GRID.map(a => ({ ...a })), kinds.map((k, i) => part(k, i + 1)), { ...(f.recordAudio ? { recordAudio: true } : {}), generator: { rule: 'stroop-generator-v1', tool: 'task-studio', createdAtUtc: ctx.atUtc, seed: String(f.seed),
-    source: 'Tisdale et al. 2025 p.2 item 5: congruent and incongruent variants, read a list of colours within a time limit', words: words.map(w => `${w.word}=${w.color}`), cells: cells.map(c => c.word), incongruentColors: incongruent, order: kinds,
+  return { ok: true, warn, params: genBase(f, STROOP_GRID.map(a => ({ ...a })), kinds.map((k, i) => part(k, i + 1)), { ...(f.recordAudio ? { recordAudio: true } : {}), generator: { rule: 'stroop-generator-v2', tool: 'task-studio', createdAtUtc: ctx.atUtc, seed: String(f.seed),
+    source: 'Tisdale et al. 2025 p.2 item 5: congruent and incongruent variants, read a list of colours within a time limit',
+    response: 'congruent: read the word; incongruent: name the ink colour (researcher decision 2026-12-30; the paper does not state which)', words: words.map(w => `${w.word}=${w.color}`), cells: cells.map(c => c.word), incongruentColors: incongruent, order: kinds,
     layout: '3 x 3 words (one word per AOI; the AOI limit is 9, the old Tisdale page used 12 words in 4 columns)', scoring: 'none fixed: dwell per word AOI is reported by the AOI analysis; no spoken answer or reading time is recorded' } }) }
 }
 
@@ -3066,10 +3069,10 @@ function buildReadingParams(f, ctx) {
 
 const GEN_SPECS = {
   stroop: { name: 'Stroop（一致、不一致）', icon: 'Aa', category: 'attention', build: buildStroopParams,
-    hero: '畫面上是 3×3 的顏色詞。第一部分字與顏色相同（一致），第二部分不同（不一致），各限時唸讀；預設會錄下唸讀的聲音。', source: '依據：Tisdale 等 2025 p.2 第 5 項（一致與不一致兩種，限時讀顏色詞列表）。',
-    form: { words: '紅色=#bc2424\n藍色=#1645be\n綠色=#285b45\n黃色=#9b7100', conditionSec: 20, promptSec: 3, prompt: '請由左到右、由上到下，依序唸出每個字', fontPx: 64, order: 'congruent-first', seed: 'stroop', preSec: 1, afterCheck: true, drift: true, recordAudio: true, card: '接著要大聲唸出畫面上的字，這一題會錄音。\n請由左到右、由上到下，依序唸出每個字。\n每部分開始前，先看中間的十字。' },
+    hero: '畫面上是 3×3 的顏色詞。第一部分字與顏色相同（一致），第二部分不同（不一致）。一致時唸字，不一致時說出字的顏色，兩部分都限時；預設會錄音。', source: '依據：Tisdale 等 2025 p.2 第 5 項（一致與不一致兩種，限時讀顏色詞列表）。',
+    form: { words: '紅色=#bc2424\n藍色=#1645be\n綠色=#285b45\n黃色=#9b7100', conditionSec: 20, promptSec: 3, prompt: '請由左到右、由上到下，依序唸出每個字', promptColor: '不要唸字，請說出每個字的顏色', fontPx: 64, order: 'congruent-first', seed: 'stroop', preSec: 1, afterCheck: true, drift: true, recordAudio: true, card: '這一題要大聲說出來，會錄音。\n第一部分：由左到右、由上到下，唸出每個字。\n第二部分：不要唸字，說出每個字的顏色。\n每部分開始前，先看中間的十字。' },
     fields: [{ k: 'recordAudio', label: '這題要錄音（受試者唸出來的聲音；按「開始」時會詢問麥克風權限，檔案和紀錄一起存在研究電腦）', type: 'check' }, { k: 'words', label: '顏色詞與顏色（一行一個：詞=#色碼）', type: 'area', rows: 5 }, { k: 'conditionSec', label: '每部分限時（秒）', type: 'num', step: 1 }, { k: 'order', label: '順序', type: 'select', opts: [['congruent-first', '先一致、再不一致'], ['incongruent-first', '先不一致、再一致']] },
-      { k: 'prompt', label: '每部分開始前的提示', type: 'text' }, { k: 'promptSec', label: '提示秒數（0＝不顯示）', type: 'num', step: .5 }, { k: 'fontPx', label: '字級 px', type: 'num', step: 2 }, { k: 'seed', label: '種子碼（決定字的排列）', type: 'text' }],
+      { k: 'prompt', label: '一致部分開始前的提示', type: 'text' }, { k: 'promptColor', label: '不一致部分開始前的提示', type: 'text' }, { k: 'promptSec', label: '提示秒數（0＝不顯示）', type: 'num', step: .5 }, { k: 'fontPx', label: '字級 px', type: 'num', step: 2 }, { k: 'seed', label: '種子碼（決定字的排列）', type: 'text' }],
     note: '顏色預設沿用舊 Tisdale 頁；舊頁 12 個字排 4 欄，這裡受 AOI 上限 9 個限制改為 3×3。錄音預設開啟：整個大題錄成一個聲音檔，和畫面出現的時間記在同一個時鐘上；這裡不自動判斷唸對或唸多快，聲音之後再人工或離線分析。正式對受試者錄音前，請確認倫理審查有涵蓋錄音。' },
   explore: { name: '圖片探索（指定找物、自由看圖）', icon: '🔍', category: 'visual', build: buildExplorationParams, images: 4, labels: true,
     hero: '一個畫面上有 4 個物件。指定找物：依提示一次找一個並一直看著它（限時，共 3 個）；自由看圖：自由看一段時間。', source: '依據：Tisdale 等 2025 p.2 第 6 項；物件間距約 200 px 以上（p.2 第 3 節）。',

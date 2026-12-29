@@ -1,10 +1,10 @@
 {
  "snapshot": "task-bank-snapshot-v1",
- "exportedAtUtc": "2026-12-23T06:17:08.015Z",
+ "exportedAtUtc": "2026-12-29T21:20:32.232Z",
  "from": "http://127.0.0.1:5288",
  "version": "task-bank-v3",
  "setKey": "papers-b-1223",
- "setVersion": 1,
+ "setVersion": 2,
  "title": "試做 B：Tisdale 題型＋閱讀（12/23）",
  "status": "active",
  "locked": false,
@@ -73,7 +73,7 @@
     "id": "st8",
     "type": "task",
     "itemKey": "tisdale-stroop",
-    "version": 2,
+    "version": 3,
     "formKey": null,
     "beforeCheck": false,
     "label": "Stroop"
@@ -1004,10 +1004,10 @@
   },
   {
    "itemKey": "tisdale-stroop",
-   "version": 2,
+   "version": 3,
    "categoryKey": "attention",
    "taskKind": "aoi-layout",
-   "title": "Stroop：一致與不一致（Tisdale 2025，錄音）",
+   "title": "Stroop：唸字、說顏色（Tisdale 2025，錄音）",
    "source": "researcher",
    "status": "active",
    "parameters": {
@@ -1169,7 +1169,7 @@
         "contents": {
          "E": {
           "type": "text",
-          "text": "請由左到右、由上到下，依序唸出每個字",
+          "text": "不要唸字，請說出每個字的顏色",
           "fontSize": 44
          }
         }
@@ -1247,15 +1247,16 @@
     "afterCheck": true,
     "driftCorrection": "trial-cross",
     "introCard": [
-     "接著要大聲唸出畫面上的字，這一題會錄音。",
-     "請由左到右、由上到下，依序唸出每個字。",
+     "這一題要大聲說出來，會錄音。",
+     "第一部分：由左到右、由上到下，唸出每個字。",
+     "第二部分：不要唸字，說出每個字的顏色。",
      "每部分開始前，先看中間的十字。"
     ],
     "recordAudio": true,
     "generator": {
-     "rule": "stroop-generator-v1",
+     "rule": "stroop-generator-v2",
      "tool": "task-studio",
-     "createdAtUtc": "2026-12-22T23:08:45.637Z",
+     "createdAtUtc": "2026-12-29T21:20:31.000Z",
      "seed": "stroop",
      "source": "Tisdale et al. 2025 p.2 item 5: congruent and incongruent variants, read a list of colours within a time limit",
      "words": [
@@ -1291,10 +1292,11 @@
       "incongruent"
      ],
      "layout": "3 x 3 words (one word per AOI; the AOI limit is 9, the old Tisdale page used 12 words in 4 columns)",
-     "scoring": "none fixed: dwell per word AOI is reported by the AOI analysis; no spoken answer or reading time is recorded"
+     "scoring": "none fixed: dwell per word AOI is reported by the AOI analysis; no spoken answer or reading time is recorded",
+     "response": "congruent: read the word; incongruent: name the ink colour (researcher decision 2026-12-30; the paper does not state which)"
     }
    },
-   "createdAtUtc": "2026-12-22T23:08:52.6697991",
+   "createdAtUtc": "2026-12-29T21:20:31.7982869",
    "forms": []
   }
  ],
