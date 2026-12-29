@@ -1,0 +1,1419 @@
+{
+ "snapshot": "task-bank-snapshot-v1",
+ "exportedAtUtc": "2026-12-29T21:53:21.394Z",
+ "from": "http://127.0.0.1:5288",
+ "version": "task-bank-v3",
+ "setKey": "test-1230-2",
+ "setVersion": 1,
+ "title": "實測 2：看圖、閱讀、Stroop（12/30）",
+ "status": "active",
+ "locked": false,
+ "publishedAtUtc": null,
+ "workflow": {
+  "schema": "task-set-workflow-v1",
+  "steps": [
+   {
+    "id": "st1",
+    "type": "calibration-9pt",
+    "label": "九點校準"
+   },
+   {
+    "id": "st2",
+    "type": "head-motion",
+    "label": "頭動對 X"
+   },
+   {
+    "id": "st3",
+    "type": "task",
+    "itemKey": "accuracy-dots-a",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "看圓點（開始）"
+   },
+   {
+    "id": "st4",
+    "type": "task",
+    "itemKey": "tisdale-image-explore",
+    "version": 5,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "圖片探索"
+   },
+   {
+    "id": "st5",
+    "type": "task",
+    "itemKey": "reading-paragraph",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "閱讀"
+   },
+   {
+    "id": "st6",
+    "type": "rest",
+    "durationSec": 10,
+    "beep": true,
+    "label": "休息"
+   },
+   {
+    "id": "st7",
+    "type": "task",
+    "itemKey": "tisdale-stroop",
+    "version": 3,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "Stroop"
+   },
+   {
+    "id": "st8",
+    "type": "task",
+    "itemKey": "accuracy-dots-b",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "看圓點（結束）"
+   },
+   {
+    "id": "st9",
+    "type": "report",
+    "label": "結束測驗生成報告"
+   }
+  ]
+ },
+ "items": [
+  {
+   "itemKey": "accuracy-dots-a",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "看圓點 A（準確度）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "P1",
+      "x": 0.005,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P3",
+      "x": 0.505,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P6",
+      "x": 0.255,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P8",
+      "x": 0.755,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P9",
+      "x": 0.005,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P11",
+      "x": 0.505,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     }
+    ],
+    "trials": [
+     {
+      "id": "P1-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 1（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P3-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 3（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P3": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P6-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 6（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P6": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P8-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 8（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P8": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P9-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 9（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P9": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P11-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 11（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P11": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P1-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 1（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P3-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 3（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P3": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P6-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 6（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P6": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P8-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 8（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P8": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P9-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 9（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P9": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P11-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 11（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P11": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": true,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "introCard": [
+     "畫面上會出現紅色圓點，一次一個，共 12 次。",
+     "請一直看著圓點的中心，直到它消失。"
+    ],
+    "generator": {
+     "rule": "accuracy-dots-v1",
+     "tool": "direct (researcher request 2026-12-30)",
+     "createdAtUtc": "2026-12-29T21:53:20.821Z",
+     "layout": "6 of the 12 cell centres of a 4 x 3 grid (half A, checkerboard), each dot twice, seeded random order, 2 s each",
+     "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
+     "purpose": "measurement quality, not an MCI measure"
+    }
+   },
+   "createdAtUtc": "2026-12-29T21:53:20.898063",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-image-explore",
+   "version": 5,
+   "categoryKey": "visual",
+   "taskKind": "aoi-layout",
+   "title": "圖片探索：指定找物與自由看圖（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "msg",
+      "x": 0.08,
+      "y": 0.02,
+      "w": 0.84,
+      "h": 0.11
+     },
+     {
+      "id": "A",
+      "x": 0.05,
+      "y": 0.21,
+      "w": 0.4,
+      "h": 0.29
+     },
+     {
+      "id": "B",
+      "x": 0.55,
+      "y": 0.21,
+      "w": 0.4,
+      "h": 0.29
+     },
+     {
+      "id": "C",
+      "x": 0.05,
+      "y": 0.59,
+      "w": 0.4,
+      "h": 0.29
+     },
+     {
+      "id": "D",
+      "x": 0.55,
+      "y": 0.59,
+      "w": 0.4,
+      "h": 0.29
+     }
+    ],
+    "trials": [
+     {
+      "id": "find1",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "找第 1 個：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請找到「茶壺」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "search",
+        "label": "找第 1 個：茶壺",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11",
+          "target": true
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc"
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "msg": {
+          "type": "text",
+          "text": "請找到「茶壺」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "find2",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "找第 2 個：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請找到「兔子」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "search",
+        "label": "找第 2 個：兔子",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc",
+          "target": true
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "msg": {
+          "type": "text",
+          "text": "請找到「兔子」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "find3",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "找第 3 個：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請找到「燈泡」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "search",
+        "label": "找第 3 個：燈泡",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc"
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3",
+          "target": true
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         },
+         "msg": {
+          "type": "text",
+          "text": "請找到「燈泡」，找到後一直看著它",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "free",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "自由觀看：提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請自由地看這張圖",
+          "fontSize": 40,
+          "color": "#ffffff",
+          "bold": true
+         }
+        }
+       },
+       {
+        "id": "view",
+        "label": "自由觀看",
+        "durationMs": 18000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "image",
+          "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11"
+         },
+         "D": {
+          "type": "image",
+          "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc"
+         },
+         "C": {
+          "type": "image",
+          "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3"
+         },
+         "B": {
+          "type": "image",
+          "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "background": "gray-128",
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "image-exploration-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-23T00:43:03.562Z",
+     "seed": "explore",
+     "source": "Tisdale et al. 2025 p.2 item 6 (directed: 3 objects one at a time under a time limit; free: scan the image for a period); p.2 section 3: objects about 200 px apart",
+     "objects": [
+      {
+       "asset": "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11",
+       "label": "茶壺",
+       "aoi": "A"
+      },
+      {
+       "asset": "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc",
+       "label": "兔子",
+       "aoi": "D"
+      },
+      {
+       "asset": "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3",
+       "label": "燈泡",
+       "aoi": "C"
+      },
+      {
+       "asset": "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5",
+       "label": "泰迪熊",
+       "aoi": "B"
+      }
+     ],
+     "scene": "four library pictures in a 2 x 2 layout stand in for one scene picture (each object is its own AOI)",
+     "scoring": "none fixed: target share per search segment and dwell per object are reported by the AOI analysis"
+    }
+   },
+   "createdAtUtc": "2026-12-23T00:43:17.1081276",
+   "forms": []
+  },
+  {
+   "itemKey": "reading-paragraph",
+   "version": 2,
+   "categoryKey": "reading",
+   "taskKind": "aoi-layout",
+   "title": "閱讀：找答案所在段落（Valliappan 2020）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "P1",
+      "x": 0.05,
+      "y": 0.04,
+      "w": 0.9,
+      "h": 0.24
+     },
+     {
+      "id": "P2",
+      "x": 0.05,
+      "y": 0.34,
+      "w": 0.9,
+      "h": 0.24
+     },
+     {
+      "id": "P3",
+      "x": 0.05,
+      "y": 0.64,
+      "w": 0.9,
+      "h": 0.24
+     }
+    ],
+    "trials": [
+     {
+      "id": "reading",
+      "segments": [
+       {
+        "id": "question",
+        "label": "先看題目",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "text",
+          "text": "題目：王阿姨最後把雨傘放在哪裡？",
+          "fontSize": 32
+         }
+        }
+       },
+       {
+        "id": "read",
+        "label": "閱讀文章",
+        "durationMs": 30000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "text",
+          "text": "星期六早上，王阿姨帶著雨傘出門，先到市場買了青菜和豆腐。",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P2": {
+          "type": "text",
+          "text": "回家的路上下起大雨，她在公車站遇到鄰居，兩人一起撐傘走回社區。",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P3": {
+          "type": "text",
+          "text": "到家後，她把濕的雨傘放在陽台晾乾，再把青菜放進冰箱。",
+          "fontSize": 32,
+          "align": "left",
+          "target": true
+         }
+        }
+       },
+       {
+        "id": "options",
+        "label": "選項",
+        "durationMs": 8000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "text",
+          "text": "A. 公車站",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P2": {
+          "type": "text",
+          "text": "B. 陽台",
+          "fontSize": 32,
+          "align": "left"
+         },
+         "P3": {
+          "type": "text",
+          "text": "C. 冰箱",
+          "fontSize": 32,
+          "align": "left"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "reading-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:09:20.412Z",
+     "order": "question-first",
+     "relevantParagraph": 3,
+     "source": "Valliappan et al. 2020 Study 4 (passages with a factual question; percentage of fixation time on the relevant excerpt when answered correctly vs not); that study tested reading comprehension difficulty, not MCI",
+     "scoring": "target share in the reading segment = time on the paragraph holding the answer (AOI analysis); AOIs are whole paragraphs, not words; no answer is recorded (the page has no response input)"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:22.4369618",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-stroop",
+   "version": 3,
+   "categoryKey": "attention",
+   "taskKind": "aoi-layout",
+   "title": "Stroop：唸字、說顏色（Tisdale 2025，錄音）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "A",
+      "x": 0.03,
+      "y": 0.02,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "B",
+      "x": 0.365,
+      "y": 0.02,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "C",
+      "x": 0.7,
+      "y": 0.02,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "D",
+      "x": 0.03,
+      "y": 0.33,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "E",
+      "x": 0.365,
+      "y": 0.33,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "F",
+      "x": 0.7,
+      "y": 0.33,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "G",
+      "x": 0.03,
+      "y": 0.64,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "H",
+      "x": 0.365,
+      "y": 0.64,
+      "w": 0.27,
+      "h": 0.225
+     },
+     {
+      "id": "I",
+      "x": 0.7,
+      "y": 0.64,
+      "w": 0.27,
+      "h": 0.225
+     }
+    ],
+    "trials": [
+     {
+      "id": "congruent",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "第 1 部分提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "E": {
+          "type": "text",
+          "text": "請由左到右、由上到下，依序唸出每個字",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "list",
+        "label": "一致（字與顏色相同）",
+        "durationMs": 20000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "B": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "C": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "D": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         },
+         "E": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "F": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "G": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         },
+         "H": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "I": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "incongruent",
+      "segments": [
+       {
+        "id": "prompt",
+        "label": "第 2 部分提示",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "E": {
+          "type": "text",
+          "text": "不要唸字，請說出每個字的顏色",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "list",
+        "label": "不一致（字與顏色不同）",
+        "durationMs": 20000,
+        "cross": false,
+        "contents": {
+         "A": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "B": {
+          "type": "text",
+          "text": "藍色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "C": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#bc2424"
+         },
+         "D": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "E": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#285b45"
+         },
+         "F": {
+          "type": "text",
+          "text": "綠色",
+          "fontSize": 64,
+          "color": "#9b7100"
+         },
+         "G": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "H": {
+          "type": "text",
+          "text": "黃色",
+          "fontSize": 64,
+          "color": "#1645be"
+         },
+         "I": {
+          "type": "text",
+          "text": "紅色",
+          "fontSize": 64,
+          "color": "#1645be"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "introCard": [
+     "這一題要大聲說出來，會錄音。",
+     "第一部分：由左到右、由上到下，唸出每個字。",
+     "第二部分：不要唸字，說出每個字的顏色。",
+     "每部分開始前，先看中間的十字。"
+    ],
+    "recordAudio": true,
+    "generator": {
+     "rule": "stroop-generator-v2",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-29T21:20:31.000Z",
+     "seed": "stroop",
+     "source": "Tisdale et al. 2025 p.2 item 5: congruent and incongruent variants, read a list of colours within a time limit",
+     "words": [
+      "紅色=#bc2424",
+      "藍色=#1645be",
+      "綠色=#285b45",
+      "黃色=#9b7100"
+     ],
+     "cells": [
+      "藍色",
+      "藍色",
+      "綠色",
+      "紅色",
+      "黃色",
+      "綠色",
+      "紅色",
+      "黃色",
+      "紅色"
+     ],
+     "incongruentColors": [
+      "#285b45",
+      "#9b7100",
+      "#bc2424",
+      "#9b7100",
+      "#285b45",
+      "#9b7100",
+      "#1645be",
+      "#1645be",
+      "#1645be"
+     ],
+     "order": [
+      "congruent",
+      "incongruent"
+     ],
+     "layout": "3 x 3 words (one word per AOI; the AOI limit is 9, the old Tisdale page used 12 words in 4 columns)",
+     "scoring": "none fixed: dwell per word AOI is reported by the AOI analysis; no spoken answer or reading time is recorded",
+     "response": "congruent: read the word; incongruent: name the ink colour (researcher decision 2026-12-30; the paper does not state which)"
+    }
+   },
+   "createdAtUtc": "2026-12-29T21:20:31.7982869",
+   "forms": []
+  },
+  {
+   "itemKey": "accuracy-dots-b",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "看圓點 B（準確度）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "P2",
+      "x": 0.255,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P4",
+      "x": 0.755,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P5",
+      "x": 0.005,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P7",
+      "x": 0.505,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P10",
+      "x": 0.255,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P12",
+      "x": 0.755,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     }
+    ],
+    "trials": [
+     {
+      "id": "P2-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 2（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P2": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P4-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 4（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P4": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P5-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 5（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P5": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P7-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 7（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P7": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P10-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 10（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P10": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P12-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 12（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P12": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P2-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 2（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P2": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P4-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 4（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P4": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P5-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 5（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P5": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P7-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 7（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P7": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P10-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 10（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P10": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P12-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 12（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P12": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": true,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "introCard": [
+     "畫面上會出現紅色圓點，一次一個，共 12 次。",
+     "請一直看著圓點的中心，直到它消失。"
+    ],
+    "generator": {
+     "rule": "accuracy-dots-v1",
+     "tool": "direct (researcher request 2026-12-30)",
+     "createdAtUtc": "2026-12-29T21:53:20.821Z",
+     "layout": "6 of the 12 cell centres of a 4 x 3 grid (half B, checkerboard), each dot twice, seeded random order, 2 s each",
+     "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
+     "purpose": "measurement quality, not an MCI measure"
+    }
+   },
+   "createdAtUtc": "2026-12-29T21:53:20.9889386",
+   "forms": []
+  }
+ ],
+ "assets": {
+  "3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11": "assets/3a55438e9682799395a2b66a36760c601378b4fc3ea80588c44e7ac531e20e11.jpg",
+  "0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc": "assets/0e984d0d84babe920b5f2d4704bd0af855f0b547ab5383651fc7da46e84772dc.jpg",
+  "4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3": "assets/4a9d6dee70c181b36c5610b96c2469a2a408cbf8fea1cec8d4b7fb2b0c5bdce3.jpg",
+  "df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5": "assets/df9debc403b1918e4b9f0be2b290ae96b1041778b78bb296c5e0e7ea256ee4f5.jpg"
+ }
+}

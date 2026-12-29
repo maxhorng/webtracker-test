@@ -285,9 +285,9 @@ async function call(method, url, body) {
 }
 
 // ---------- pure helpers (covered by tests/taskStudio.test.mjs) ----------
-const STEP_KIND = { 'calibration-9pt': 'cal', task: 'task', 'correction-check': 'check', rest: 'rest', report: 'report' }
-const STEP_NAME = { 'calibration-9pt': '九點校準', task: '題目', 'correction-check': '眼動補正測驗', rest: '休息', report: '結束與報告' }
-const STEP_ICON = { 'calibration-9pt': '◎', task: '▣', 'correction-check': '✓', rest: '☕', report: '≡' }
+const STEP_KIND = { 'calibration-9pt': 'cal', 'head-motion': 'cal', task: 'task', 'correction-check': 'check', rest: 'rest', report: 'report' }
+const STEP_NAME = { 'calibration-9pt': '九點校準', 'head-motion': '頭動對 X', task: '題目', 'correction-check': '眼動補正測驗', rest: '休息', report: '結束與報告' }
+const STEP_ICON = { 'calibration-9pt': '◎', 'head-motion': '↻', task: '▣', 'correction-check': '✓', rest: '☕', report: '≡' }
 const STATUS_LABEL = { published: '已發布', draft: '草稿', active: '使用中' }
 const TASK_KIND_LABEL = { 'target-jump': '目標跳點', 'memory-guided': '記憶導引眼跳', 'quadrant-memory': '四象限動物', 'vpc-pair': '左右配對 VPC', 'aoi-layout': '自訂 AOI／圖片' }
 const fmtSec = sec => sec >= 60 && sec % 60 === 0 ? `${sec / 60} 分鐘` : `${sec} 秒`
@@ -320,6 +320,9 @@ function itemQuestionCounts(item, formKey) {
 function countText(c) { return !c ? '' : c.practice ? `練習 ${c.practice}＋正式 ${c.formal} 題` : `${c.formal} 題` }
 // Item correction-check settings (item-check-policy-v1; same rules as validateItemParams in naturalCorrection.ts).
 const CHECK_POLICY_RULE = 'item-check-policy-v1'
+// Trial feature (researcher request 2026-12-30): the head-ball step after every nine-point calibration, for the 3D eyeball model (full face).
+// Item: checkPolicy.headMotion; set: a 'head-motion' step right after the calibration. Off by default; one ticked item is enough for the set.
+const HEAD_MOTION = 'head-ball-match-v1'
 const CHECK_LIMITS = { thresholdPct: [2, 50], consecutive: [1, 10], maxPerBlock: [1, 10] }
 const CHECK_DEFAULTS = { thresholdPct: 15, consecutive: 2, maxPerBlock: 2 } // starting values in the form only; not validated thresholds
 // head-recal-v1 (head moved too far -> new nine-point calibration, item redone). Same limits as HEAD_RECAL_LIMITS (holdMs shown in seconds).
@@ -330,7 +333,7 @@ const HEAD_LABEL = { yawDeg: '左右轉頭', pitchDeg: '上下點頭', rollDeg: 
 /** Editor form values from a stored checkPolicy (defaults where a part is off). */
 function cpFormFrom(cp) {
   const h = cp?.headRecal
-  return { beforeCheck: !!cp?.beforeCheck, driftOn: !!cp?.driftCheck, thresholdPct: cp?.driftCheck ? Math.round(cp.driftCheck.thresholdW * 1000) / 10 : CHECK_DEFAULTS.thresholdPct,
+  return { beforeCheck: !!cp?.beforeCheck, headMotion: cp?.headMotion === HEAD_MOTION, driftOn: !!cp?.driftCheck, thresholdPct: cp?.driftCheck ? Math.round(cp.driftCheck.thresholdW * 1000) / 10 : CHECK_DEFAULTS.thresholdPct,
     consecutive: cp?.driftCheck?.consecutive ?? CHECK_DEFAULTS.consecutive, maxPerBlock: cp?.driftCheck?.maxPerBlock ?? CHECK_DEFAULTS.maxPerBlock,
     headOn: !!h, headAction: h?.action ?? 'recalibrate-9pt', ...(h ? { yawDeg: h.yawDeg, pitchDeg: h.pitchDeg, rollDeg: h.rollDeg, distancePct: h.distancePct, holdSec: h.holdMs / 1000, maxPerItem: h.maxPerItem } : { ...HEAD_DEFAULTS }) }
 }
@@ -343,7 +346,7 @@ function driftSupport(item) {
 /** Form values -> checkPolicy object (null = both switched off, i.e. the earlier behaviour). */
 function buildCheckPolicy(f, item) {
   const bad = []
-  if (!f.beforeCheck && !f.driftOn && !f.headOn) return { ok: true, policy: null, bad }
+  if (!f.beforeCheck && !f.driftOn && !f.headOn && !f.headMotion) return { ok: true, policy: null, bad }
   let drift = null
   if (f.driftOn) {
     const s = driftSupport(item); if (!s.ok) bad.push(s.reason)
@@ -359,20 +362,22 @@ function buildCheckPolicy(f, item) {
     if (action === 'correction-check' && !HEAD_CHECK_KINDS.includes(item?.taskKind)) bad.push('「下一題前先補正」只有 AOI 類與左右配對 VPC 題目能用')
     head = { action, yawDeg, pitchDeg, rollDeg, distancePct, holdMs: Math.round(holdSec * 1000), maxPerItem }
   }
-  return bad.length ? { ok: false, policy: null, bad } : { ok: true, policy: { rule: CHECK_POLICY_RULE, beforeCheck: !!f.beforeCheck, driftCheck: drift, ...(head ? { headRecal: head } : {}) }, bad }
+  return bad.length ? { ok: false, policy: null, bad } : { ok: true, policy: { rule: CHECK_POLICY_RULE, beforeCheck: !!f.beforeCheck, driftCheck: drift, ...(head ? { headRecal: head } : {}), ...(f.headMotion ? { headMotion: HEAD_MOTION } : {}) }, bad }
 }
 /** Short text of an item's checkPolicy for lists and chips. */
 function checkPolicyText(cp) {
   if (!cp) return ''
   const h = cp.headRecal
   return [cp.beforeCheck ? '每次先補正' : '', cp.driftCheck ? `偏移 > ${Math.round(cp.driftCheck.thresholdW * 1000) / 10}% 連續 ${cp.driftCheck.consecutive} 題就補正（最多 ${cp.driftCheck.maxPerBlock} 次）` : '',
-    h ? `頭部轉 > ${h.yawDeg}°/${h.pitchDeg}°/${h.rollDeg}° 或距離差 > ${h.distancePct}% 持續 ${h.holdMs / 1000} 秒就${h.action === 'correction-check' ? '在下一題前先補正' : '重新九點校準'}（最多 ${h.maxPerItem} 次）` : ''].filter(Boolean).join('；')
+    h ? `頭部轉 > ${h.yawDeg}°/${h.pitchDeg}°/${h.rollDeg}° 或距離差 > ${h.distancePct}% 持續 ${h.holdMs / 1000} 秒就${h.action === 'correction-check' ? '在下一題前先補正' : '重新九點校準'}（最多 ${h.maxPerItem} 次）` : '', cp.headMotion ? '九點校準後做頭動對 X（3D 試驗）' : ''].filter(Boolean).join('；')
 }
 /** Head-recalibration part of a correction-settings form (p = id prefix: 'cp' on the items page, 'vxCp' in the VPC editor). */
 function headRecalHtml(f, p, kind) {
   const box = (k, step) => `<label>${HEAD_LABEL[k]}${k === 'distancePct' ? '（%）' : k === 'holdSec' ? '（秒）' : k === 'maxPerItem' ? '' : '（度）'}，${HEAD_LIMITS[k].join('–')}<input id="${p}H_${k}" type="number" step="${step}" min="${HEAD_LIMITS[k][0]}" max="${HEAD_LIMITS[k][1]}" value="${esc(f[k])}"></label>`
   const canCheck = HEAD_CHECK_KINDS.includes(kind), act = f.headAction === 'correction-check' ? 'correction-check' : 'recalibrate-9pt'
-  return `<label class="check"><input id="${p}Head" type="checkbox" ${f.headOn ? 'checked' : ''}> 測驗中頭部轉動或前後移動太多時，自動處理</label>
+  return `<label class="check"><input id="${p}Motion" type="checkbox" ${f.headMotion ? 'checked' : ''}> 九點校準後要做「頭動對 X」（3D 眼球模型、整臉補正；試驗功能）</label>
+    ${f.headMotion ? '<p class="hint">受試者轉動頭部，把球上的紅點對上 X，共 6 次、約 25 秒。每次九點校準後都會做一次，中途重新校準也一樣，因為換人或重新校準後不能沿用。同一份題本有好幾題勾選，也只做一次。追蹤來源要選「WebGazer ＋ GeoGaze」。會另外存臉部特徵點（不存影像）；準確度還沒有驗證。</p>' : ''}
+    <label class="check"><input id="${p}Head" type="checkbox" ${f.headOn ? 'checked' : ''}> 測驗中頭部轉動或前後移動太多時，自動處理</label>
     ${f.headOn ? `<div style="margin:6px 0 0 24px">
       <label class="check"><input type="radio" name="${p}HAct" id="${p}HActR" ${act === 'recalibrate-9pt' ? 'checked' : ''}> 停止這個題目、重新做九點校準，校準後這個題目從頭再做一次（只在題本流程中有效）</label>
       <label class="check"><input type="radio" name="${p}HAct" id="${p}HActC" ${act === 'correction-check' ? 'checked' : ''} ${canCheck ? '' : 'disabled'}> 這一題做完後先做一次眼動補正（看綠點），再接著做剩下的題${canCheck ? '' : '（只有 AOI 類與左右配對 VPC 題目能用）'}</label></div>
@@ -398,7 +403,7 @@ function stepChip(step, items, index, total) {
   const title = step.label || STEP_NAME[step.type] || step.type
   const sub = step.type === 'rest' ? `${fmtSec(step.durationSec)}${step.beep ? ' · 提示音' : ''}`
     : step.type === 'calibration-9pt' ? (index === 0 ? '開場' : '中段重新校準')
-    : step.type === 'correction-check' ? '配合下一個題目' : step.type === 'report' ? (index === total - 1 ? '整場結束' : '產生報告') : ''
+    : step.type === 'head-motion' ? '每次九點校準後 · 3D 試驗' : step.type === 'correction-check' ? '配合下一個題目' : step.type === 'report' ? (index === total - 1 ? '整場結束' : '產生報告') : ''
   return { kind: STEP_KIND[step.type] ?? 'cal', title, sub, missing: false }
 }
 /** Problems that block saving (bad) and advice (warn) for a set draft; same rules as the old editor plus set-name checks. */
@@ -417,6 +422,9 @@ function validateSetDraft(d, items, sets) {
     else if (s.formKey && !(it.forms ?? []).some(f => f.formKey === s.formKey && f.status === 'active')) bad.push(`題目 ${s.itemKey}@${s.version} 的 ${s.formKey} 版不存在或已停用`)
   }
   for (const s of d.steps) if (s.type === 'rest' && !(s.durationSec >= 1 && s.durationSec <= 3600)) bad.push('休息秒數需在 1～3600 秒之間')
+  const motion = d.steps.filter(s => s.type === 'head-motion')
+  if (motion.length > 1) bad.push('「頭動對 X」只要放一次，每次九點校準後都會自動做')
+  if (motion.length && d.steps[d.steps.indexOf(motion[0]) - 1]?.type !== 'calibration-9pt') bad.push('「頭動對 X」要緊接在「九點校準」後面')
   if (!d.locked && sets.some(x => x.setKey === d.setKey && x.locked)) bad.push(`代號「${d.setKey}」已發布鎖定，請改用新代號`)
   if (d.steps.length && d.steps[0].type !== 'calibration-9pt') warn.push('建議第一步放「九點校準」')
   if (d.steps.length && d.steps.at(-1).type !== 'report') warn.push('建議最後一步放「結束與報告」')
@@ -733,6 +741,7 @@ function bindItems() {
   $('cpBefore')?.addEventListener('change', e => { f.beforeCheck = e.target.checked; rerender() })
   $('cpDrift')?.addEventListener('change', e => { f.driftOn = e.target.checked; rerender() })
   for (const [id, k] of [['cpPct', 'thresholdPct'], ['cpRun', 'consecutive'], ['cpMax', 'maxPerBlock'], ...HEAD_FIELDS.map(k => [`cpH_${k}`, k])]) $(id)?.addEventListener('change', e => { f[k] = e.target.value; rerender() })
+  $('cpMotion')?.addEventListener('change', e => { f.headMotion = e.target.checked; rerender() })
   $('cpHead')?.addEventListener('change', e => { f.headOn = e.target.checked; rerender() })
   $('cpHActR')?.addEventListener('change', () => { f.headAction = 'recalibrate-9pt'; rerender() })
   $('cpHActC')?.addEventListener('change', () => { f.headAction = 'correction-check'; rerender() })
@@ -790,8 +799,9 @@ function viewSetEditor() {
     </div>
     <div class="card">
       <h2>作答順序 <span class="hint" style="font-weight:400">· ${d.steps.length} 步、${d.steps.filter(s => s.type === 'task').length} 個題目，由左到右進行</span></h2>
-      ${lock ? '' : `<div class="toolbox">${Object.keys(STEP_NAME).map(t => `<button class="tool k-${STEP_KIND[t]}" data-add="${t}" draggable="true">＋ ${STEP_NAME[t]}</button>`).join('')}</div>`}
+      ${lock ? '' : `<div class="toolbox">${Object.keys(STEP_NAME).filter(t => t !== 'head-motion').map(t => `<button class="tool k-${STEP_KIND[t]}" data-add="${t}" draggable="true">＋ ${STEP_NAME[t]}</button>`).join('')}</div>`}
       <div class="track" id="track">${d.steps.length ? d.steps.map((s, i) => chipHtml(s, i, d.steps.length, { editable: true, sel: d.sel === s.id })).join('') : '<span class="hint" style="margin:auto">點上方按鈕加入步驟，或把它拖進來。</span>'}</div>
+      ${setMotionHtml()}
       ${inspectorHtml()}
       <ul class="findings">${lock ? '<li class="info">已發布的題本不能修改。要調整請按「複製為新題本」。</li>'
         : [...v.bad.map(x => `<li class="bad">還不能儲存：${esc(x)}</li>`), ...v.warn.map(x => `<li class="warn">提示：${esc(x)}</li>`)].join('')}</ul>
@@ -803,6 +813,19 @@ function viewSetEditor() {
     </div>
     ${lock || (!d.isNew && d.status === 'active') ? linkCardHtml() : ''}`
   bindEditor()
+}
+/** Items of the draft that ask for the head-ball step themselves (checkPolicy.headMotion). */
+const motionItems = (d, items) => d.steps.filter(s => s.type === 'task' && items.find(i => i.itemKey === s.itemKey && i.version === Number(s.version))?.parameters?.checkPolicy?.headMotion)
+/** Set-level switch: adds / removes the one 'head-motion' step right after the first nine-point calibration. */
+function setHeadMotion(steps, on, id) {
+  const out = steps.filter(s => s.type !== 'head-motion'), cal = out.findIndex(s => s.type === 'calibration-9pt')
+  if (on && cal >= 0) out.splice(cal + 1, 0, { id, type: 'head-motion', label: '頭動對 X' })
+  return out
+}
+function setMotionHtml() {
+  const d = draft, on = d.steps.some(s => s.type === 'head-motion'), cal = d.steps.some(s => s.type === 'calibration-9pt'), by = motionItems(d, bank.items)
+  return `<label class="check"><input id="fMotion" type="checkbox" ${on ? 'checked' : ''} ${d.locked || (!cal && !on) ? 'disabled' : ''}> 九點校準後做「頭動對 X」（3D 眼球模型、整臉補正；試驗功能）${cal ? '' : '（要先放「九點校準」）'}</label>
+    ${on || by.length ? `<p class="hint">${on ? '' : `題目「${esc(by.map(s => s.label || s.itemKey).join('、'))}」已勾選，所以這份題本也會做。`}每次九點校準後做一次，中途重新校準也一樣，每次約 25 秒。追蹤來源要選「WebGazer ＋ GeoGaze」。</p>` : ''}`
 }
 function inspectorHtml() {
   const d = draft, s = d.steps.find(x => x.id === d.sel); if (!s) return ''
@@ -827,6 +850,7 @@ function inspectorHtml() {
       <div class="actions" style="margin-top:10px">${[10, 30, 60, 120].map(n => `<button class="btn small" data-sec="${n}" ${dis}>${fmtSec(n)}</button>`).join('')}</div>
       <label class="check"><input id="iBeep" type="checkbox" ${s.beep ? 'checked' : ''} ${dis}> 休息結束時播放提示音</label>${ops}</div>`
   const desc = s.type === 'calibration-9pt' ? '放在開頭是開場九點校準；放在中段會保留受試者編號，重新做一次九點校準後再繼續。'
+    : s.type === 'head-motion' ? '試驗功能：受試者轉動頭部，把紅點對上 X，共 6 次。每次九點校準後都會自動做一次；要取消請拿掉上方的勾選。'
     : s.type === 'correction-check' ? '眼動補正測驗：配合緊接在後的題目做補正；放在最後則當作結尾檢查。' : '整場結束後顯示摘要報告，可下載紀錄或上傳到研究電腦。'
   return `<div class="inspector"><h3>第 ${idx + 1} 步：${esc(STEP_NAME[s.type])}</h3><p class="hint" style="margin:0 0 10px">${desc}</p>
     <div class="row"><label>顯示名稱<input id="iLabel" value="${esc(s.label)}" ${dis}></label></div>${ops}</div>`
@@ -857,6 +881,7 @@ function bindEditor() {
     b.addEventListener('click', () => { if (b.dataset.add === 'task') return openPicker({ at: d.steps.at(-1)?.type === 'report' ? d.steps.length - 1 : d.steps.length }); const st = defaultStep(b.dataset.add); d.steps.splice(d.steps.at(-1)?.type === 'report' && b.dataset.add !== 'report' ? d.steps.length - 1 : d.steps.length, 0, st); d.sel = st.id; d.dirty = true; viewSetEditor() })
     b.addEventListener('dragstart', e => { dragNew = b.dataset.add; dragFrom = null; e.dataTransfer.setData('text/plain', dragNew) })
   })
+  $('fMotion')?.addEventListener('change', e => { d.steps = setHeadMotion(d.steps, e.target.checked, nextStepId()); d.sel = null; d.dirty = true; viewSetEditor() })
   const track = $('track')
   track.addEventListener('click', e => { const c = e.target.closest('[data-step]'); if (!c) return; const s = d.steps[Number(c.dataset.step)]; d.sel = d.sel === s.id ? null : s.id; viewSetEditor() })
   if (!d.locked) {
@@ -2220,7 +2245,7 @@ function bindVpcEditor(plan) {
   $('vxTour')?.addEventListener('click', () => startTour(VX_TOUR, 'vpc'))
   const field = (id, k, obj = f) => $(id)?.addEventListener('change', e => { obj[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; vx.saved = null; vxRerender() })
   for (const [id, k] of [['vxPre', 'preSec'], ['vxFam', 'famSec'], ['vxDelay', 'delaySec'], ['vxFix', 'fixSec'], ['vxTest', 'testSec'], ['vxBlock', 'blockSize'], ['vxBreak', 'breakSec'], ['vxLayout', 'layout'], ['vxGray', 'gray'], ['vxAfter', 'afterCheck'], ['vxDrift', 'drift'], ['vxSide', 'side'], ['vxCard', 'card'], ['vxBOrder', 'bOrder']]) field(id, k)
-  for (const [id, k] of [['vxCpBefore', 'beforeCheck'], ['vxCpDrift', 'driftOn'], ['vxCpPct', 'thresholdPct'], ['vxCpRun', 'consecutive'], ['vxCpMax', 'maxPerBlock'], ['vxCpHead', 'headOn'], ...HEAD_FIELDS.map(k => [`vxCpH_${k}`, k])]) field(id, k, vx.cp)
+  for (const [id, k] of [['vxCpBefore', 'beforeCheck'], ['vxCpDrift', 'driftOn'], ['vxCpPct', 'thresholdPct'], ['vxCpRun', 'consecutive'], ['vxCpMax', 'maxPerBlock'], ['vxCpMotion', 'headMotion'], ['vxCpHead', 'headOn'], ...HEAD_FIELDS.map(k => [`vxCpH_${k}`, k])]) field(id, k, vx.cp)
   $('vxCpHActR')?.addEventListener('change', () => { vx.cp.headAction = 'recalibrate-9pt'; vx.saved = null; vxRerender() })
   $('vxCpHActC')?.addEventListener('change', () => { vx.cp.headAction = 'correction-check'; vx.saved = null; vxRerender() })
   field('vxCat', 'category', vx)
@@ -2316,7 +2341,7 @@ function edCheckHtml(f, p, preFixationMs) {
 }
 function edBindCheck(p, f, rerender) {
   const set = (id, k, v) => $(id)?.addEventListener('change', e => { f[k] = v ?? (e.target.type === 'checkbox' ? e.target.checked : e.target.value); rerender() })
-  for (const [id, k] of [[`${p}Before`, 'beforeCheck'], [`${p}Drift`, 'driftOn'], [`${p}Pct`, 'thresholdPct'], [`${p}Run`, 'consecutive'], [`${p}Max`, 'maxPerBlock'], [`${p}Head`, 'headOn'], ...HEAD_FIELDS.map(k => [`${p}H_${k}`, k])]) set(id, k)
+  for (const [id, k] of [[`${p}Before`, 'beforeCheck'], [`${p}Drift`, 'driftOn'], [`${p}Pct`, 'thresholdPct'], [`${p}Run`, 'consecutive'], [`${p}Max`, 'maxPerBlock'], [`${p}Motion`, 'headMotion'], [`${p}Head`, 'headOn'], ...HEAD_FIELDS.map(k => [`${p}H_${k}`, k])]) set(id, k)
   set(`${p}HActR`, 'headAction', 'recalibrate-9pt'); set(`${p}HActC`, 'headAction', 'correction-check')
 }
 /** Section 6 (name, key, category) shared by the editors. */

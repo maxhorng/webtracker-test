@@ -1,0 +1,1770 @@
+{
+ "snapshot": "task-bank-snapshot-v1",
+ "exportedAtUtc": "2026-12-29T21:53:21.271Z",
+ "from": "http://127.0.0.1:5288",
+ "version": "task-bank-v3",
+ "setKey": "test-1230-1",
+ "setVersion": 1,
+ "title": "實測 1：眼跳與追視（12/30）",
+ "status": "active",
+ "locked": false,
+ "publishedAtUtc": null,
+ "workflow": {
+  "schema": "task-set-workflow-v1",
+  "steps": [
+   {
+    "id": "st1",
+    "type": "calibration-9pt",
+    "label": "九點校準"
+   },
+   {
+    "id": "st2",
+    "type": "head-motion",
+    "label": "頭動對 X"
+   },
+   {
+    "id": "st3",
+    "type": "task",
+    "itemKey": "accuracy-dots-a",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "看圓點（開始）"
+   },
+   {
+    "id": "st4",
+    "type": "task",
+    "itemKey": "tisdale-target-saccade",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "目標眼跳"
+   },
+   {
+    "id": "st5",
+    "type": "task",
+    "itemKey": "tisdale-extreme-saccade",
+    "version": 2,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "極端左右眼跳"
+   },
+   {
+    "id": "st6",
+    "type": "rest",
+    "durationSec": 10,
+    "beep": true,
+    "label": "休息"
+   },
+   {
+    "id": "st7",
+    "type": "task",
+    "itemKey": "antisaccade-pilot1",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "反向眼跳"
+   },
+   {
+    "id": "st8",
+    "type": "task",
+    "itemKey": "tisdale-pursuit",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "平滑追視"
+   },
+   {
+    "id": "st9",
+    "type": "task",
+    "itemKey": "accuracy-dots-b",
+    "version": 1,
+    "formKey": null,
+    "beforeCheck": true,
+    "label": "看圓點（結束）"
+   },
+   {
+    "id": "st10",
+    "type": "report",
+    "label": "結束測驗生成報告"
+   }
+  ]
+ },
+ "items": [
+  {
+   "itemKey": "accuracy-dots-a",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "看圓點 A（準確度）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "P1",
+      "x": 0.005,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P3",
+      "x": 0.505,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P6",
+      "x": 0.255,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P8",
+      "x": 0.755,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P9",
+      "x": 0.005,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P11",
+      "x": 0.505,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     }
+    ],
+    "trials": [
+     {
+      "id": "P1-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 1（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P3-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 3（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P3": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P6-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 6（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P6": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P8-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 8（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P8": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P9-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 9（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P9": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P11-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 11（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P11": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P1-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 1（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P1": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P3-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 3（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P3": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P6-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 6（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P6": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P8-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 8（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P8": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P9-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 9（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P9": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P11-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 11（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P11": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": true,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "introCard": [
+     "畫面上會出現紅色圓點，一次一個，共 12 次。",
+     "請一直看著圓點的中心，直到它消失。"
+    ],
+    "generator": {
+     "rule": "accuracy-dots-v1",
+     "tool": "direct (researcher request 2026-12-30)",
+     "createdAtUtc": "2026-12-29T21:53:20.821Z",
+     "layout": "6 of the 12 cell centres of a 4 x 3 grid (half A, checkerboard), each dot twice, seeded random order, 2 s each",
+     "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
+     "purpose": "measurement quality, not an MCI measure"
+    }
+   },
+   "createdAtUtc": "2026-12-29T21:53:20.898063",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-target-saccade",
+   "version": 2,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "目標眼跳：8 個目標依序出現（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "S1",
+      "x": 0.03,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S2",
+      "x": 0.27,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S3",
+      "x": 0.51,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S4",
+      "x": 0.75,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S5",
+      "x": 0.03,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S6",
+      "x": 0.27,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S7",
+      "x": 0.51,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S8",
+      "x": 0.75,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     }
+    ],
+    "trials": [
+     {
+      "id": "t1",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 1",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S5": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t2",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 2",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S4": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t3",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 3",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S6": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t4",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 4",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S7": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t5",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 5",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S1": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t6",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 6",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S8": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t7",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 7",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S2": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "t8",
+      "segments": [
+       {
+        "id": "show",
+        "label": "目標 8",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "S3": {
+          "type": "emoji",
+          "glyph": "⭐",
+          "size": 0.15,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "generator": {
+     "rule": "target-saccade-generator-v2",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:08:58.951Z",
+     "layout": "grid",
+     "seed": "saccade8",
+     "order": [
+      "S5",
+      "S4",
+      "S6",
+      "S7",
+      "S1",
+      "S8",
+      "S2",
+      "S3"
+     ],
+     "look": "emoji",
+     "source": "Tisdale et al. 2025 p.2 item 4: find and hold gaze on objects that appear for 3 seconds, disappear and appear at predetermined positions in a set order; 8 in total. The paper does not give the positions, the objects or their size; p.2 System: most objects at least 200 px apart",
+     "scoring": "none fixed: target share and first AOI per target are reported; webcam sampling cannot measure saccade latency"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:09.7410885",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-extreme-saccade",
+   "version": 2,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "極端左右眼跳（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "L",
+      "x": 0.02,
+      "y": 0.3,
+      "w": 0.2,
+      "h": 0.4
+     },
+     {
+      "id": "M",
+      "x": 0.28,
+      "y": 0.3,
+      "w": 0.44,
+      "h": 0.4
+     },
+     {
+      "id": "R",
+      "x": 0.78,
+      "y": 0.3,
+      "w": 0.2,
+      "h": 0.4
+     }
+    ],
+    "trials": [
+     {
+      "id": "extreme",
+      "segments": [
+       {
+        "id": "pL",
+        "label": "提示：往左",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "M": {
+          "type": "text",
+          "text": "頭不要動，眼睛盡量往最左邊看",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "left",
+        "label": "往最左邊看",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       },
+       {
+        "id": "pR",
+        "label": "提示：往右",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "M": {
+          "type": "text",
+          "text": "頭不要動，眼睛盡量往最右邊看",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "right",
+        "label": "往最右邊看",
+        "durationMs": 5000,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       },
+       {
+        "id": "pQ",
+        "label": "提示：快速來回",
+        "durationMs": 3000,
+        "cross": false,
+        "contents": {
+         "M": {
+          "type": "text",
+          "text": "頭不要動，眼睛快速左右來回看，越快越好",
+          "fontSize": 44
+         }
+        }
+       },
+       {
+        "id": "rapid",
+        "label": "快速左右來回",
+        "durationMs": 10000,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "hotspot",
+          "target": true
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "extreme-saccade-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:09:01.159Z",
+     "source": "Tisdale et al. 2025 p.2 item 2: exaggerated looks far left and right, then back and forth as quickly as possible, head still, no stimulus on screen",
+     "timing": {
+      "leftMs": 5000,
+      "rightMs": 5000,
+      "rapidMs": 10000
+     },
+     "prompts": "a short text prompt in the centre before each phase (the paper used spoken prompts); the look phases show nothing; the edge regions are invisible hotspots",
+     "scoring": "none fixed: dwell on the left / right edge regions is reported; webcam sampling cannot measure saccade speed"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:13.4469559",
+   "forms": []
+  },
+  {
+   "itemKey": "antisaccade-pilot1",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "反向眼跳（試測）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "msg",
+      "x": 0.08,
+      "y": 0.02,
+      "w": 0.84,
+      "h": 0.18
+     },
+     {
+      "id": "L",
+      "x": 0.04,
+      "y": 0.28,
+      "w": 0.32,
+      "h": 0.44
+     },
+     {
+      "id": "R",
+      "x": 0.64,
+      "y": 0.28,
+      "w": 0.32,
+      "h": 0.44
+     }
+    ],
+    "trials": [
+     {
+      "id": "intro",
+      "segments": [
+       {
+        "id": "intro",
+        "label": "指導語",
+        "durationMs": 15000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "請先看中間的十字。紅點出現時，不要看紅點，請馬上看「另一邊」。",
+          "fontSize": 44
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p1",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p2",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p3",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "p4",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "練習-十字",
+        "durationMs": 1500,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "練習-紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "go",
+      "segments": [
+       {
+        "id": "go",
+        "label": "練習結束提示",
+        "durationMs": 6000,
+        "cross": false,
+        "contents": {
+         "msg": {
+          "type": "text",
+          "text": "練習結束。接下來一樣：紅點出現，就看另一邊。",
+          "fontSize": 44
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1500,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a2",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1400,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a3",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1300,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a4",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a5",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1500,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a6",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a7",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1300,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a8",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1100,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a9",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1200,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "R": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "L": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a10",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1200,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a11",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1000,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "a12",
+      "segments": [
+       {
+        "id": "fix",
+        "label": "十字",
+        "durationMs": 1400,
+        "cross": true,
+        "contents": {}
+       },
+       {
+        "id": "dot",
+        "label": "紅點",
+        "durationMs": 1500,
+        "cross": false,
+        "contents": {
+         "L": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.08
+         },
+         "R": {
+          "type": "hotspot",
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "generator": {
+     "rule": "antisaccade-pilot-v1",
+     "tool": "task-bank-admin",
+     "createdAtUtc": "2026-12-15T22:40:56.728Z",
+     "seed": "anti1216",
+     "status": "pilot (researcher decision 2026-12-16: not for formal testing)",
+     "paradigm": "step: centre cross removed at dot onset (Kaufman et al. 2012, Brain Behav, doi:10.1002/brb3.28)",
+     "practice": 4,
+     "trials": 12,
+     "practiceSides": "RLRL",
+     "sides": "LRLRRRLRRLLL",
+     "fixMs": [
+      1000,
+      1500
+     ],
+     "stimMs": 1500,
+     "scoring": "per dot screen: firstShownAoi (first AOI entered among L/R, sample-based); correct = the side opposite the dot (firstOnTarget true); error rate = 1 - firstOnTarget rate; latency not scored"
+    },
+    "driftCorrection": "trial-cross"
+   },
+   "createdAtUtc": "2026-12-15T22:40:58.893359",
+   "forms": []
+  },
+  {
+   "itemKey": "tisdale-pursuit",
+   "version": 1,
+   "categoryKey": "attention",
+   "taskKind": "aoi-layout",
+   "title": "平滑追視：水平線與圓形（Tisdale 2025）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "L",
+      "x": 0.04,
+      "y": 0.37,
+      "w": 0.22,
+      "h": 0.26
+     },
+     {
+      "id": "R",
+      "x": 0.74,
+      "y": 0.37,
+      "w": 0.22,
+      "h": 0.26
+     },
+     {
+      "id": "T",
+      "x": 0.39,
+      "y": 0.1,
+      "w": 0.22,
+      "h": 0.26
+     },
+     {
+      "id": "B",
+      "x": 0.39,
+      "y": 0.62,
+      "w": 0.22,
+      "h": 0.26
+     }
+    ],
+    "trials": [
+     {
+      "id": "horizontal",
+      "segments": [
+       {
+        "id": "move",
+        "label": "水平線追視",
+        "durationMs": 36000,
+        "cross": false,
+        "contents": {},
+        "motion": {
+         "path": "horizontal",
+         "cycles": 3,
+         "cycleMs": 12000,
+         "dotPx": 32,
+         "extent": 0.35
+        }
+       }
+      ]
+     },
+     {
+      "id": "circle",
+      "segments": [
+       {
+        "id": "move",
+        "label": "圓形追視",
+        "durationMs": 36000,
+        "cross": false,
+        "contents": {},
+        "motion": {
+         "path": "circle",
+         "cycles": 3,
+         "cycleMs": 12000,
+         "dotPx": 32,
+         "extent": 0.3
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": false,
+    "shuffleContents": false,
+    "preFixationMs": 1000,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": true,
+    "driftCorrection": "trial-cross",
+    "generator": {
+     "rule": "pursuit-generator-v1",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:09:24.244Z",
+     "paths": [
+      "horizontal",
+      "circle"
+     ],
+     "motion": "aoi-motion-v1 (dot path, painted positions recorded per display update)",
+     "source": "Tisdale et al. 2025 p.2 item 3 (horizontal: centre-left-right-centre, circle: clockwise from 12 o’clock, 3 cycles each); timings and sizes are editor defaults",
+     "scoring": "none yet: raw gaze and the recorded dot positions are kept; WebGazer pursuit velocity is not reliable (Semmelmann & Weigelt 2018 p.11)"
+    }
+   },
+   "createdAtUtc": "2026-12-22T23:09:26.2638145",
+   "forms": []
+  },
+  {
+   "itemKey": "accuracy-dots-b",
+   "version": 1,
+   "categoryKey": "saccade",
+   "taskKind": "aoi-layout",
+   "title": "看圓點 B（準確度）",
+   "source": "researcher",
+   "status": "active",
+   "parameters": {
+    "layout": "aoi-layout-v1",
+    "aois": [
+     {
+      "id": "P2",
+      "x": 0.255,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P4",
+      "x": 0.755,
+      "y": 0.005,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P5",
+      "x": 0.005,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P7",
+      "x": 0.505,
+      "y": 0.3383333333333333,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P10",
+      "x": 0.255,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     },
+     {
+      "id": "P12",
+      "x": 0.755,
+      "y": 0.6716666666666666,
+      "w": 0.24,
+      "h": 0.3233333333333333
+     }
+    ],
+    "trials": [
+     {
+      "id": "P2-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 2（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P2": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P4-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 4（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P4": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P5-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 5（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P5": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P7-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 7（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P7": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P10-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 10（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P10": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P12-1",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 12（第 1 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P12": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P2-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 2（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P2": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P4-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 4（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P4": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P5-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 5（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P5": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P7-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 7（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P7": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P10-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 10（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P10": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "P12-2",
+      "segments": [
+       {
+        "id": "dot",
+        "label": "圓點 12（第 2 次）",
+        "durationMs": 2000,
+        "cross": false,
+        "contents": {
+         "P12": {
+          "type": "emoji",
+          "glyph": "🔴",
+          "size": 0.05,
+          "target": true
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "shuffleTrials": true,
+    "shuffleContents": false,
+    "preFixationMs": 0,
+    "showFrames": false,
+    "minSamples": 5,
+    "afterCheck": false,
+    "introCard": [
+     "畫面上會出現紅色圓點，一次一個，共 12 次。",
+     "請一直看著圓點的中心，直到它消失。"
+    ],
+    "generator": {
+     "rule": "accuracy-dots-v1",
+     "tool": "direct (researcher request 2026-12-30)",
+     "createdAtUtc": "2026-12-29T21:53:20.821Z",
+     "layout": "6 of the 12 cell centres of a 4 x 3 grid (half B, checkerboard), each dot twice, seeded random order, 2 s each",
+     "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
+     "purpose": "measurement quality, not an MCI measure"
+    }
+   },
+   "createdAtUtc": "2026-12-29T21:53:20.9889386",
+   "forms": []
+  }
+ ],
+ "assets": {}
+}
