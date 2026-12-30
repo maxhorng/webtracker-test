@@ -1,10 +1,10 @@
 {
  "snapshot": "task-bank-snapshot-v1",
- "exportedAtUtc": "2026-12-29T23:36:51.444Z",
+ "exportedAtUtc": "2026-12-30T01:35:25.094Z",
  "from": "http://127.0.0.1:5288",
  "version": "task-bank-v3",
  "setKey": "test-1230-1",
- "setVersion": 2,
+ "setVersion": 3,
  "title": "實測 1：眼跳與追視（12/30）",
  "status": "active",
  "locked": false,
@@ -21,15 +21,6 @@
     "id": "st2",
     "type": "head-motion",
     "label": "頭動對 X"
-   },
-   {
-    "id": "st3",
-    "type": "task",
-    "itemKey": "accuracy-dots-a",
-    "version": 2,
-    "formKey": null,
-    "beforeCheck": true,
-    "label": "看圓點（開始）"
    },
    {
     "id": "st4",
@@ -77,11 +68,11 @@
    {
     "id": "st9",
     "type": "task",
-    "itemKey": "accuracy-dots-b",
-    "version": 2,
+    "itemKey": "target-saccade-end",
+    "version": 1,
     "formKey": null,
     "beforeCheck": true,
-    "label": "看圓點（結束）"
+    "label": "目標眼跳（結束，同樣位置）"
    },
    {
     "id": "st10",
@@ -91,313 +82,6 @@
   ]
  },
  "items": [
-  {
-   "itemKey": "accuracy-dots-a",
-   "version": 2,
-   "categoryKey": "saccade",
-   "taskKind": "aoi-layout",
-   "title": "看圓點 A（準確度）",
-   "source": "researcher",
-   "status": "active",
-   "parameters": {
-    "layout": "aoi-layout-v1",
-    "aois": [
-     {
-      "id": "P1",
-      "x": 0.005,
-      "y": 0.005,
-      "w": 0.24,
-      "h": 0.3233333333333333
-     },
-     {
-      "id": "P3",
-      "x": 0.505,
-      "y": 0.005,
-      "w": 0.24,
-      "h": 0.3233333333333333
-     },
-     {
-      "id": "P6",
-      "x": 0.255,
-      "y": 0.3383333333333333,
-      "w": 0.24,
-      "h": 0.3233333333333333
-     },
-     {
-      "id": "P8",
-      "x": 0.755,
-      "y": 0.3383333333333333,
-      "w": 0.24,
-      "h": 0.3233333333333333
-     },
-     {
-      "id": "P9",
-      "x": 0.005,
-      "y": 0.6716666666666666,
-      "w": 0.24,
-      "h": 0.3233333333333333
-     },
-     {
-      "id": "P11",
-      "x": 0.505,
-      "y": 0.6716666666666666,
-      "w": 0.24,
-      "h": 0.3233333333333333
-     }
-    ],
-    "trials": [
-     {
-      "id": "P1-1",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 1（第 1 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P1": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P3-1",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 3（第 1 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P3": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P6-1",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 6（第 1 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P6": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P8-1",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 8（第 1 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P8": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P9-1",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 9（第 1 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P9": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P11-1",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 11（第 1 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P11": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P1-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 1（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P1": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P3-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 3（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P3": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P6-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 6（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P6": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P8-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 8（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P8": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P9-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 9（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P9": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P11-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 11（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P11": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     }
-    ],
-    "shuffleTrials": true,
-    "shuffleContents": false,
-    "preFixationMs": 1000,
-    "showFrames": false,
-    "minSamples": 5,
-    "afterCheck": false,
-    "introCard": [
-     "每一次先看中間的十字，十字消失後會出現一個紅色圓點，共 12 次。",
-     "請看著圓點的中心，直到它消失。"
-    ],
-    "generator": {
-     "rule": "accuracy-dots-v1",
-     "tool": "direct (researcher request 2026-12-30)",
-     "createdAtUtc": "2026-12-29T21:53:20.821Z",
-     "layout": "6 of the 12 cell centres of a 4 x 3 grid (half A, checkerboard), each dot twice, seeded random order, 2 s each",
-     "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
-     "purpose": "measurement quality, not an MCI measure",
-     "revision": "researcher request 2026-12-30: 1000 ms centre cross before every dot (v1: 0, seen as a 40 ms flash)"
-    }
-   },
-   "createdAtUtc": "2026-12-29T23:36:50.7699883",
-   "forms": []
-  },
   {
    "itemKey": "tisdale-target-saccade",
    "version": 3,
@@ -1462,73 +1146,87 @@
    "forms": []
   },
   {
-   "itemKey": "accuracy-dots-b",
-   "version": 2,
+   "itemKey": "target-saccade-end",
+   "version": 1,
    "categoryKey": "saccade",
    "taskKind": "aoi-layout",
-   "title": "看圓點 B（準確度）",
+   "title": "目標眼跳（結束）：同樣 8 個位置，比較準確度",
    "source": "researcher",
    "status": "active",
    "parameters": {
     "layout": "aoi-layout-v1",
     "aois": [
      {
-      "id": "P2",
-      "x": 0.255,
-      "y": 0.005,
-      "w": 0.24,
-      "h": 0.3233333333333333
+      "id": "S1",
+      "x": 0.03,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
      },
      {
-      "id": "P4",
-      "x": 0.755,
-      "y": 0.005,
-      "w": 0.24,
-      "h": 0.3233333333333333
+      "id": "S2",
+      "x": 0.27,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
      },
      {
-      "id": "P5",
-      "x": 0.005,
-      "y": 0.3383333333333333,
-      "w": 0.24,
-      "h": 0.3233333333333333
+      "id": "S3",
+      "x": 0.51,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
      },
      {
-      "id": "P7",
-      "x": 0.505,
-      "y": 0.3383333333333333,
-      "w": 0.24,
-      "h": 0.3233333333333333
+      "id": "S4",
+      "x": 0.75,
+      "y": 0.08,
+      "w": 0.22,
+      "h": 0.34
      },
      {
-      "id": "P10",
-      "x": 0.255,
-      "y": 0.6716666666666666,
-      "w": 0.24,
-      "h": 0.3233333333333333
+      "id": "S5",
+      "x": 0.03,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
      },
      {
-      "id": "P12",
-      "x": 0.755,
-      "y": 0.6716666666666666,
-      "w": 0.24,
-      "h": 0.3233333333333333
+      "id": "S6",
+      "x": 0.27,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S7",
+      "x": 0.51,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
+     },
+     {
+      "id": "S8",
+      "x": 0.75,
+      "y": 0.55,
+      "w": 0.22,
+      "h": 0.34
      }
     ],
     "trials": [
      {
-      "id": "P2-1",
+      "id": "t1",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 2（第 1 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 1",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P2": {
+         "S3": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1536,18 +1234,18 @@
       ]
      },
      {
-      "id": "P4-1",
+      "id": "t2",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 4（第 1 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 2",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P4": {
+         "S8": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1555,18 +1253,18 @@
       ]
      },
      {
-      "id": "P5-1",
+      "id": "t3",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 5（第 1 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 3",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P5": {
+         "S5": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1574,18 +1272,18 @@
       ]
      },
      {
-      "id": "P7-1",
+      "id": "t4",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 7（第 1 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 4",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P7": {
+         "S2": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1593,18 +1291,18 @@
       ]
      },
      {
-      "id": "P10-1",
+      "id": "t5",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 10（第 1 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 5",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P10": {
+         "S7": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1612,18 +1310,18 @@
       ]
      },
      {
-      "id": "P12-1",
+      "id": "t6",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 12（第 1 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 6",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P12": {
+         "S4": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1631,18 +1329,18 @@
       ]
      },
      {
-      "id": "P2-2",
+      "id": "t7",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 2（第 2 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 7",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P2": {
+         "S1": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1650,94 +1348,18 @@
       ]
      },
      {
-      "id": "P4-2",
+      "id": "t8",
       "segments": [
        {
-        "id": "dot",
-        "label": "圓點 4（第 2 次）",
-        "durationMs": 2000,
+        "id": "show",
+        "label": "目標 8",
+        "durationMs": 3000,
         "cross": false,
         "contents": {
-         "P4": {
+         "S6": {
           "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P5-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 5（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P5": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P7-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 7（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P7": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P10-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 10（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P10": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
-          "target": true
-         }
-        }
-       }
-      ]
-     },
-     {
-      "id": "P12-2",
-      "segments": [
-       {
-        "id": "dot",
-        "label": "圓點 12（第 2 次）",
-        "durationMs": 2000,
-        "cross": false,
-        "contents": {
-         "P12": {
-          "type": "emoji",
-          "glyph": "🔴",
-          "size": 0.05,
+          "glyph": "⭐",
+          "size": 0.15,
           "target": true
          }
         }
@@ -1745,27 +1367,35 @@
       ]
      }
     ],
-    "shuffleTrials": true,
+    "shuffleTrials": false,
     "shuffleContents": false,
     "preFixationMs": 1000,
     "showFrames": false,
     "minSamples": 5,
-    "afterCheck": false,
-    "introCard": [
-     "每一次先看中間的十字，十字消失後會出現一個紅色圓點，共 12 次。",
-     "請看著圓點的中心，直到它消失。"
-    ],
+    "afterCheck": true,
     "generator": {
-     "rule": "accuracy-dots-v1",
-     "tool": "direct (researcher request 2026-12-30)",
-     "createdAtUtc": "2026-12-29T21:53:20.821Z",
-     "layout": "6 of the 12 cell centres of a 4 x 3 grid (half B, checkerboard), each dot twice, seeded random order, 2 s each",
-     "scoring": "gaze-score-v1 (offline trajectory page): share of dots with the median gaze within 1/8 screen width and 1/6 screen height; the dots never fit a correction",
-     "purpose": "measurement quality, not an MCI measure",
-     "revision": "researcher request 2026-12-30: 1000 ms centre cross before every dot (v1: 0, seen as a 40 ms flash)"
+     "rule": "target-saccade-generator-v2",
+     "tool": "task-studio",
+     "createdAtUtc": "2026-12-22T23:08:58.951Z",
+     "layout": "grid",
+     "seed": "saccade8",
+     "order": [
+      "S3",
+      "S8",
+      "S5",
+      "S2",
+      "S7",
+      "S4",
+      "S1",
+      "S6"
+     ],
+     "look": "emoji",
+     "source": "Tisdale et al. 2025 p.2 item 4: find and hold gaze on objects that appear for 3 seconds, disappear and appear at predetermined positions in a set order; 8 in total. The paper does not give the positions, the objects or their size; p.2 System: most objects at least 200 px apart",
+     "scoring": "none fixed: target share and first AOI per target are reported; webcam sampling cannot measure saccade latency",
+     "revision": "researcher request 2026-12-30: end-of-session accuracy; same 8 positions, picture, size and 3 s as tisdale-target-saccade v3, other order. Not a separate task of the paper"
     }
    },
-   "createdAtUtc": "2026-12-29T23:36:50.9679442",
+   "createdAtUtc": "2026-12-30T01:35:24.961005",
    "forms": []
   }
  ],
